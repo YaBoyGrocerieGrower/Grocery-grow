@@ -2,460 +2,281 @@
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#153d2b">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grocery Grow</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap');
-:root{--forest:#153d2b;--green:#28794b;--mint:#e7f4e9;--lime:#a8d66d;--cream:#f6f7ef;--ink:#20352a;--muted:#718177;--gold:#eab94e;--line:#e4eae2;--shadow:0 12px 32px #193b2510}
+:root{--green:#25894e;--dark:#174d32;--mint:#e7f7e9;--cream:#fffaf0;--gold:#ffc94a;--ink:#203b2b;--shadow:0 5px 0 #174d3230}
 *{box-sizing:border-box}
-body{margin:0;background:#edf2eb;color:var(--ink);font-family:"Nunito Sans",system-ui,sans-serif}
-button{font:inherit;cursor:pointer;border:0}
-button:focus-visible{outline:3px solid #e6b64b;outline-offset:3px}
-.app{max-width:1440px;margin:auto;min-height:100vh}
-.topbar{background:var(--forest);color:white;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;position:sticky;top:0;z-index:10;box-shadow:0 4px 18px #102e1e30}
-.brand{display:flex;align-items:center;gap:12px}
-.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#b9df7d,#6cae55);display:grid;place-items:center;color:#173c29;font-size:22px;font-weight:900}
-.brand h1{font-size:20px;line-height:1;margin:0;font-weight:900;letter-spacing:.3px}
-.brand small{display:block;color:#c7dfcc;font-size:11px;margin-top:4px;letter-spacing:1.3px;font-weight:800}
-.stats{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end}
-.stat{background:#ffffff14;border:1px solid #ffffff20;border-radius:12px;padding:8px 13px;min-width:85px}
-.stat span{display:block;color:#c5ddca;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px}
-.stat strong{font-size:17px}
-.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;padding:20px}
-.sidebar{background:white;border:1px solid var(--line);border-radius:20px;padding:12px;height:max-content;box-shadow:var(--shadow);position:sticky;top:95px}
-.nav-btn{width:100%;display:flex;align-items:center;gap:12px;padding:13px 12px;border-radius:12px;background:transparent;color:#53675a;font-weight:800;text-align:left;margin:3px 0}
-.nav-btn .nav-icon{width:28px;height:28px;border-radius:9px;background:#edf5ed;display:grid;place-items:center;color:#34764a;font-size:14px}
-.nav-btn.active{background:#e8f4e8;color:#1c6038}
-.nav-btn.active .nav-icon{background:#cfe8cc}
-.side-note{border-top:1px solid var(--line);margin-top:12px;padding:14px 8px 5px;color:var(--muted);font-size:12px;line-height:1.5}
-main{min-width:0}
+body{margin:0;background:linear-gradient(135deg,#d9f4d8,#fff0bd);font-family:Nunito,Arial,sans-serif;color:var(--ink)}
+button{border:0;border-radius:13px;padding:12px 14px;background:var(--green);color:white;font-weight:900;font-size:14px;cursor:pointer;box-shadow:var(--shadow)}
+button:disabled{opacity:.42;cursor:not-allowed}
+button:active{transform:translateY(2px);box-shadow:none}
+button.gold{background:#efb735;color:#4b3509}
+button.light{background:#e5f4e7;color:#1c6139;box-shadow:none}
+.app{max-width:900px;margin:auto;min-height:100vh;background:var(--cream);box-shadow:0 0 35px #234b2a20}
+header{background:linear-gradient(120deg,#1d7845,#3dbb69);color:white;padding:18px 16px}
+.brand{font-size:27px;font-weight:1000;letter-spacing:.5px}
+.tag{opacity:.9;font-size:13px;margin-top:3px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;background:#fff}
+.stat{background:#edf8ed;border-radius:14px;padding:10px;text-align:center;font-weight:900;font-size:13px}
+.stat span{display:block;font-size:19px;margin-top:4px}
+main{padding:14px}
+.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 12px}
+.tabs button{white-space:nowrap;flex:1}
+.tabs button.active{background:#174d32}
 .page{display:none}.page.active{display:block}
-.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:2px 0 16px}
-.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:#71907a;font-weight:900}
-h2{font-size:26px;margin:3px 0 0;line-height:1.15}
-.sub{color:var(--muted);font-size:13px;margin:5px 0 0}
-.card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
-.store-scene{background:linear-gradient(145deg,#e1f1df,#c9e4c9);border:1px solid #c5dfc5;border-radius:20px;padding:16px;overflow:hidden}
-.store-sign{background:var(--forest);color:white;border-radius:12px;text-align:center;padding:11px;font-size:14px;font-weight:900;letter-spacing:2px;box-shadow:0 5px 0 #0e2e20}
-.shop-floor{margin-top:13px;border-radius:14px;padding:16px;background-color:#f1e7d0;background-image:linear-gradient(90deg,#e5d7b8 1px,transparent 1px),linear-gradient(#e5d7b8 1px,transparent 1px);background-size:42px 42px;min-height:290px}
-.shelf-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.shelf{background:linear-gradient(#c4e3bf,#8fc28a);border:3px solid #629a62;border-radius:13px;min-height:116px;padding:12px 8px;text-align:center;box-shadow:0 5px 0 #659564}
-.shelf-art{height:47px;display:flex;align-items:center;justify-content:center;gap:7px}
-.product-dot{width:25px;height:28px;border-radius:9px 9px 7px 7px;background:linear-gradient(145deg,#ffcf78,#e88b42);box-shadow:inset -4px -4px 0 #b75f3430,0 3px 4px #315b3020;position:relative}
-.product-dot:before{content:"";position:absolute;width:7px;height:7px;background:#5b9c50;border-radius:6px 1px 6px 1px;top:-5px;left:9px}
-.product-dot.banana{background:linear-gradient(145deg,#ffe78b,#e6bf36);border-radius:50% 50% 45% 45%;transform:rotate(-25deg)}
-.product-dot.milk{height:34px;width:22px;background:linear-gradient(90deg,#fff,#d7e8f2);border-radius:5px 5px 4px 4px}
-.product-dot.bread{width:31px;height:22px;border-radius:14px 14px 7px 7px;background:linear-gradient(#e9b76e,#b8793e)}
-.shelf b{display:block;font-size:13px;margin-top:5px}
-.shelf small{font-size:11px;color:#315b39;font-weight:800}
-.store-bottom{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px;align-items:end}
-.customer-area{min-height:82px;display:flex;align-items:center;justify-content:center;gap:10px}
-.customer-token{width:45px;height:56px;position:relative}
-.customer-token .head{position:absolute;top:0;left:11px;width:23px;height:23px;border-radius:50%;background:#dca77c;border:2px solid #b77c56}
-.customer-token .body{position:absolute;bottom:0;left:5px;width:35px;height:34px;border-radius:13px 13px 7px 7px;background:#5488b4;border:2px solid #3b668a}
-.customer-token:nth-child(2) .body{background:#d17b83;border-color:#a95b65}
-.customer-token:nth-child(3) .body{background:#8c78b7;border-color:#69558e}
-.customer-token.golden .head{background:#f4d36a;border-color:#b88a25}.customer-token.golden .body{background:#e8bd45;border-color:#b88a25}
-.checkout{background:#b97843;border:3px solid #90552e;border-radius:13px;padding:9px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;color:#fff;min-height:70px}
-.checkout-title{font-size:12px;font-weight:900;letter-spacing:.8px}
-.checkout small{display:block;color:#ffe4c6;font-size:10px}
-.register-screen{background:#263e36;border-radius:5px;padding:8px 10px;color:#b9efae;font-size:10px;text-align:center}
-.checkout button{grid-column:1/-1;background:#f2c65e;color:#493712;border-radius:9px;padding:11px;font-weight:900;box-shadow:0 3px 0 #bd913b}
-.grid-two{display:grid;grid-template-columns:1.1fr .9fr;gap:15px;margin-top:15px}
-.section-title{font-size:16px;font-weight:900;margin:0 0 12px}
-.action-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.action{background:#28794b;color:white;border-radius:11px;padding:12px 9px;font-size:12px;font-weight:900;box-shadow:0 3px 0 #1b5b37}
-.action.secondary{background:#eef6ed;color:#28613c;box-shadow:inset 0 0 0 1px #d9e9d8}
-.action.gold{background:#f0c45b;color:#503b10;box-shadow:0 3px 0 #c39737}
-.action:disabled{opacity:.42;cursor:not-allowed}
-.message{background:#f0f7ef;border:1px solid #deebdc;color:#42654a;padding:11px 13px;border-radius:10px;font-size:12px;font-weight:700;margin-top:12px;min-height:42px}
-.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.mini-stat{background:#f5f8f3;border-radius:11px;padding:11px}
-.mini-stat span{display:block;color:var(--muted);font-size:10px;font-weight:800}
-.mini-stat strong{font-size:19px}
-.progress{height:9px;background:#e8eee6;border-radius:10px;overflow:hidden;margin:12px 0 6px}
-.progress>div{height:100%;background:linear-gradient(90deg,#69b96c,#b3d76c);width:0;transition:width .25s}
-.list{display:grid;gap:10px}
-.item-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.item-row:last-child{border:0}
-.item-info{display:flex;align-items:center;gap:11px;min-width:0}
-.item-art{width:44px;height:44px;border-radius:12px;background:#edf5e9;display:grid;place-items:center;flex:none}
-.item-art .product-dot{transform:scale(1.05)}
-.item-info b{display:block;font-size:13px}.item-info small{color:var(--muted);font-size:11px}
-.item-row button{background:#28794b;color:white;padding:9px 12px;border-radius:9px;font-size:11px;font-weight:900;white-space:nowrap}
-.item-row button:disabled{opacity:.4}
-.garden-top{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
-.garden-summary{background:#e9f4e7;border-radius:14px;padding:14px}
-.garden-summary strong{font-size:22px;display:block}
-.plot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.plot{background:linear-gradient(#c9a477,#a77b51);border:4px solid #89613f;border-radius:14px;min-height:142px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:white;box-shadow:inset 0 5px 0 #ffffff20}
-.plot .soil{width:68px;height:24px;border-radius:50%;background:#65462f;margin:6px 0;position:relative}
-.plant-shape{height:42px;width:34px;position:relative;margin-top:-3px}
-.plant-shape:before{content:"";position:absolute;width:8px;height:34px;background:#39824a;left:13px;top:7px;border-radius:6px}
-.plant-shape:after{content:"";position:absolute;width:20px;height:12px;background:#6fb65d;border-radius:100% 0 100% 0;left:0;top:12px;transform:rotate(-20deg);box-shadow:16px -7px 0 #80c86b}
-.plot small{font-size:10px;color:#f7e9d6;font-weight:800}
-.plot b{font-size:12px}
-.plot button{margin-top:7px;background:#fff;color:#365b39;padding:7px 10px;border-radius:8px;font-size:10px;font-weight:900}
-.plot.empty .plant-shape{display:none}
-.mutation-tag{display:inline-block;background:#fff2c9;color:#79571a;border-radius:20px;padding:3px 7px;font-size:9px;font-weight:900;margin-top:4px}
-.shop-card{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:9px}
-.shop-card p{margin:3px 0;color:var(--muted);font-size:11px}
-.shop-card button{background:#28794b;color:white;border-radius:9px;padding:9px 12px;font-size:11px;font-weight:900;white-space:nowrap}
-.shop-card button:disabled{opacity:.4}
-.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#173d2b;color:white;padding:12px 18px;border-radius:12px;box-shadow:0 8px 30px #102d1e40;font-size:13px;font-weight:800;transition:.25s;z-index:30}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.footer{text-align:center;color:#8a9a8d;font-size:11px;padding:8px 20px 24px}
-@media(max-width:850px){.layout{grid-template-columns:1fr;padding:12px}.sidebar{position:static;display:flex;overflow:auto;gap:5px;padding:7px}.nav-btn{min-width:max-content;width:auto;padding:8px 10px;margin:0;font-size:12px}.nav-btn .nav-icon{width:24px;height:24px}.side-note{display:none}.topbar{padding:12px}.brand h1{font-size:16px}.stat{min-width:70px;padding:6px 9px}.stat strong{font-size:14px}.grid-two{grid-template-columns:1fr}}
-@media(max-width:520px){.topbar{align-items:flex-start;flex-direction:column}.stats{width:100%;justify-content:space-between}.stat{flex:1}.shelf-row{gap:7px}.shelf{padding:9px 4px;min-height:108px}.shelf b{font-size:11px}.shelf small{font-size:9px}.shop-floor{padding:10px}.store-bottom{grid-template-columns:1fr}.customer-area{min-height:62px}.plot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.garden-top{grid-template-columns:1fr 1fr}.action-grid{grid-template-columns:repeat(2,1fr)}h2{font-size:22px}.card{padding:14px}}
+.panel{background:#fff;border-radius:18px;padding:15px;margin:10px 0;box-shadow:0 4px 14px #214c2910}
+h2{font-size:19px;margin:0 0 12px}
+h3{font-size:15px;margin:0 0 7px}
+.store{border:3px solid #6ab77c;background:#f8fff6;border-radius:18px;padding:12px}
+.sign{text-align:center;background:#25834b;color:white;border-radius:12px;padding:10px;font-weight:1000;letter-spacing:.5px}
+.floor{background:repeating-linear-gradient(90deg,#f3e5c7 0 58px,#ead9b5 58px 61px);border-radius:12px;margin-top:10px;padding:12px}
+.shelves{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.shelf{background:linear-gradient(#c8e9ca,#82c48e);border:2px solid #478d59;border-radius:12px;padding:10px;text-align:center;min-height:94px}
+.shelf .emoji{font-size:28px}.shelf b{display:block}.shelf small{font-size:11px}
+.customers{display:flex;justify-content:space-around;font-size:34px;margin:18px 0 8px;min-height:42px}
+.cashier{background:#dca66d;border:2px solid #a56c36;border-radius:12px;padding:12px;text-align:center;font-weight:1000}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.message{background:#edf8ed;padding:12px;border-radius:12px;margin-top:10px;min-height:42px;font-size:13px}
+.buyrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #edf0e9}
+.buyrow:last-child{border:0}
+.buyrow small{display:block;color:#637667}
+.qty{display:flex;gap:5px;margin:8px 0}
+.qty button{flex:1;padding:9px 5px}
+.qty button.active{background:#174d32;outline:2px solid #8ccf9a}
+.garden-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.plot{border:2px solid #c9dfbd;border-radius:15px;padding:12px;background:#f8fff5}
+.plot .plant{font-size:34px;text-align:center;margin:5px}
+.bar{height:10px;background:#dfeadd;border-radius:20px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:#39aa5c;transition:width .3s}
+.plot small{color:#5d705f}
+.plot button{width:100%;margin-top:7px}
+.seedrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #edf0e9}
+.seedrow:last-child{border:0}
+.harvest-list{display:flex;flex-direction:column;gap:8px}
+.harvest-item{display:flex;align-items:center;gap:10px;background:#f7fbf4;border:1px solid #e4efdf;border-radius:12px;padding:10px}
+.harvest-item .icon{font-size:27px;width:38px;text-align:center}
+.harvest-item .details{flex:1;min-width:0}
+.harvest-item strong{display:block}
+.harvest-item small{color:#667867}
+.rarity{font-size:10px;font-weight:1000;text-transform:uppercase;letter-spacing:.5px}
+.cosmic{border:2px solid #a56bff;background:linear-gradient(110deg,#f3eaff,#e4f6ff,#fff0fa);box-shadow:0 0 14px #a56bff55}
+.rainbow{border:2px solid #e88bc2;background:linear-gradient(110deg,#ffe6ef,#fff5c9,#e4f5ff)}
+.diamond{border:2px solid #6acde5;background:#e8faff}
+.goldmut{border:2px solid #e7b53e;background:#fff8df}
+.frozen{border:2px solid #8cc9ee;background:#effaff}
+#cosmicModal{position:fixed;inset:0;background:#071528df;display:none;align-items:center;justify-content:center;z-index:20;padding:20px}
+#cosmicModal.show{display:flex}
+.cosmic-box{text-align:center;color:white;max-width:440px;width:100%;padding:28px 18px;border-radius:24px;background:radial-gradient(circle at 50% 20%,#7545b9,#17264c 65%,#0b142c);border:2px solid #d5b5ff;box-shadow:0 0 45px #a66cff}
+.cosmic-box .big{font-size:76px;animation:float .9s ease-in-out infinite alternate}
+.cosmic-box h2{font-size:29px;text-shadow:0 0 14px #d4aaff}
+.cosmic-box p{color:#e7dcff}
+@keyframes float{to{transform:translateY(-13px) rotate(7deg) scale(1.08)}}
+@keyframes flash{0%,100%{opacity:1}50%{opacity:.55}}
+.spark{animation:flash .7s infinite}
+footer{text-align:center;padding:18px;color:#64806b;font-size:12px}
+@media(max-width:520px){main{padding:10px}.brand{font-size:24px}.stat{padding:8px 4px}.stat span{font-size:17px}.garden-grid{grid-template-columns:1fr 1fr}.actions{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <div class="app">
-<header class="topbar">
-  <div class="brand"><div class="brand-mark">GG</div><div><h1>GROCERY GROW</h1><small>BUILD • GROW • SELL</small></div></div>
-  <div class="stats">
-    <div class="stat"><span>Geld</span><strong id="money">€100</strong></div>
-    <div class="stat"><span>Winkel level</span><strong id="level">1</strong></div>
-    <div class="stat"><span>Verkocht</span><strong id="sold">0</strong></div>
-    <div class="stat"><span>XP</span><strong id="xp">0</strong></div>
+<header><div class="brand">GROCERY GROW</div><div class="tag">Begin klein. Verkoop slim. Groei uit tot een megastore!</div></header>
+<div class="stats">
+ <div class="stat">Geld<span id="money">€100</span></div>
+ <div class="stat">Winkel level<span id="level">1</span></div>
+ <div class="stat">Verkocht<span id="sold">0</span></div>
+</div>
+<main>
+<nav class="tabs">
+ <button class="active" data-page="winkel">Winkel</button>
+ <button data-page="kweek">Kweek</button>
+ <button data-page="schapkweek">Kweek-schappen</button>
+ <button data-page="upgrades">Upgrades</button>
+</nav>
+<section id="winkel" class="page active">
+ <div class="store">
+  <div class="sign">GROCERY GROW MARKET</div>
+  <div class="floor">
+   <div class="shelves">
+    <div class="shelf"><div class="emoji">🍎🍌</div><b>Fruit</b><small id="fruit">0 op voorraad</small></div>
+    <div class="shelf"><div class="emoji">🥛🧀</div><b>Zuivel</b><small id="milk">0 op voorraad</small></div>
+    <div class="shelf"><div class="emoji">🍞🥐</div><b>Bakery</b><small id="bread">0 op voorraad</small></div>
+   </div>
+   <div class="customers"><span>🧑🏻</span><span>👩🏽</span><span>🧔🏻</span></div>
+   <div class="cashier">KASSA — <button class="gold" onclick="sell()">HELP KLANTEN</button></div>
   </div>
-</header>
-
-<div class="layout">
-  <nav class="sidebar" aria-label="Hoofdnavigatie">
-    <button class="nav-btn active" data-page="store"><span class="nav-icon">01</span>Supermarkt</button>
-    <button class="nav-btn" data-page="garden"><span class="nav-icon">02</span>Kweektuin</button>
-    <button class="nav-btn" data-page="shop"><span class="nav-icon">03</span>Winkel</button>
-    <button class="nav-btn" data-page="upgrades"><span class="nav-icon">04</span>Upgrades</button>
-    <button class="nav-btn" data-page="statsPage"><span class="nav-icon">05</span>Prestaties</button>
-    <div class="side-note">Begin klein. Verkoop slim. Groei stap voor stap uit tot een grote supermarkt.</div>
-  </nav>
-
-  <main>
-    <section class="page active" id="store">
-      <div class="page-head"><div><div class="eyebrow">Jouw onderneming</div><h2>Supermarkt</h2><p class="sub">Vul je schappen en help klanten bij de kassa.</p></div></div>
-      <div class="store-scene">
-        <div class="store-sign">GROCERY GROW MARKET</div>
-        <div class="shop-floor">
-          <div class="shelf-row">
-            <div class="shelf"><div class="shelf-art"><i class="product-dot"></i><i class="product-dot banana"></i><i class="product-dot"></i></div><b>Fruit</b><small id="fruitStock">0 op voorraad</small></div>
-            <div class="shelf"><div class="shelf-art"><i class="product-dot milk"></i><i class="product-dot milk"></i><i class="product-dot milk"></i></div><b>Zuivel</b><small id="dairyStock">0 op voorraad</small></div>
-            <div class="shelf"><div class="shelf-art"><i class="product-dot bread"></i><i class="product-dot bread"></i><i class="product-dot bread"></i></div><b>Bakery</b><small id="bakeryStock">0 op voorraad</small></div>
-          </div>
-          <div class="store-bottom">
-            <div class="customer-area" id="customerArea">
-              <div class="customer-token"><i class="head"></i><i class="body"></i></div>
-              <div class="customer-token"><i class="head"></i><i class="body"></i></div>
-            </div>
-            <div class="checkout">
-              <div><div class="checkout-title">KASSA 01</div><small>Klanten afrekenen</small></div>
-              <div class="register-screen">READY</div>
-              <button id="serveBtn">HELP KLANTEN</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="grid-two">
-        <div class="card">
-          <h3 class="section-title">Voorraad beheren</h3>
-          <div class="action-grid">
-            <button class="action" id="buyFruit">Fruit inkopen · €10</button>
-            <button class="action" id="buyDairy">Zuivel inkopen · €15</button>
-            <button class="action" id="buyBakery">Brood inkopen · €12</button>
-          </div>
-          <div class="message" id="storeMessage">Welkom! Koop voorraad en open je winkel.</div>
-        </div>
-        <div class="card">
-          <h3 class="section-title">Winkeloverzicht</h3>
-          <div class="mini-stats">
-            <div class="mini-stat"><span>Klanten per ronde</span><strong id="customers">2</strong></div>
-            <div class="mini-stat"><span>Personeel</span><strong id="workers">0</strong></div>
-            <div class="mini-stat"><span>Omzet totaal</span><strong id="revenue">€0</strong></div>
-          </div>
-          <div class="progress"><div id="levelProgress"></div></div>
-          <small id="levelText" class="sub">Nog 10 verkopen tot level 2.</small>
-        </div>
-      </div>
-    </section>
-
-    <section class="page" id="garden">
-      <div class="page-head"><div><div class="eyebrow">Verbouwen en oogsten</div><h2>Kweektuin</h2><p class="sub">Plant zaadjes, geef water en ontdek bijzondere mutaties.</p></div></div>
-      <div class="garden-top">
-        <div class="garden-summary"><span class="eyebrow">Zaadjes</span><strong id="seedCount">Appel 3 · Banaan 3</strong><small>Je begint met twee soorten gewassen.</small></div>
-        <div class="garden-summary"><span class="eyebrow">Oogst verkocht</span><strong id="harvestCount">0</strong><small>Zelfgekweekte producten verkocht.</small></div>
-      </div>
-      <div class="card">
-        <h3 class="section-title">Jouw plantvakken</h3>
-        <div class="plot-grid" id="plotGrid"></div>
-        <div class="message" id="gardenMessage">Kies een leeg plantvak om een zaadje te planten.</div>
-      </div>
-      <div class="card" style="margin-top:14px">
-        <h3 class="section-title">Mutaties</h3>
-        <div class="list">
-          <div class="item-row"><div class="item-info"><div class="item-art"><i class="product-dot" style="background:linear-gradient(145deg,#fff2a1,#dba928)"></i></div><div><b>Golden</b><small>Verkoopwaarde ×3</small></div></div><span class="mutation-tag">Zeldzaam</span></div>
-          <div class="item-row"><div class="item-info"><div class="item-art"><i class="product-dot" style="background:linear-gradient(145deg,#fff,#a9d8f1)"></i></div><div><b>Diamond</b><small>Verkoopwaarde ×8</small></div></div><span class="mutation-tag">Heel zeldzaam</span></div>
-          <div class="item-row"><div class="item-info"><div class="item-art"><i class="product-dot" style="background:linear-gradient(145deg,#ffb5ce,#8cddaa)"></i></div><div><b>Rainbow</b><small>Verkoopwaarde ×15</small></div></div><span class="mutation-tag">Episch</span></div>
-          <div class="item-row"><div class="item-info"><div class="item-art"><i class="product-dot" style="background:linear-gradient(145deg,#c8b3ff,#4e54a6)"></i></div><div><b>Cosmic</b><small>Verkoopwaarde ×30</small></div></div><span class="mutation-tag">Mythisch</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="page" id="shop">
-      <div class="page-head"><div><div class="eyebrow">Inkoop en uitbreiding</div><h2>Winkel</h2><p class="sub">Koop zaadjes en extra ruimte voor je kweektuin.</p></div></div>
-      <div class="card">
-        <h3 class="section-title">Zaadjes kopen</h3>
-        <div class="shop-card"><div class="item-info"><div class="item-art"><i class="product-dot"></i></div><div><b>Appelzaadje</b><p>Een appelboom met oogstbare appels.</p><small id="appleSeeds">Op voorraad: 3</small></div></div><button id="buyAppleSeed">Koop · €8</button></div>
-        <div class="shop-card"><div class="item-info"><div class="item-art"><i class="product-dot banana"></i></div><div><b>Bananenzaadje</b><p>Een bananenplant met bananenoogst.</p><small id="bananaSeeds">Op voorraad: 3</small></div></div><button id="buyBananaSeed">Koop · €10</button></div>
-      </div>
-      <div class="card" style="margin-top:14px">
-        <h3 class="section-title">Producten inkopen</h3>
-        <p class="sub">Deze producten zijn direct beschikbaar voor je supermarkt.</p>
-        <div class="shop-card"><div class="item-info"><div class="item-art"><i class="product-dot"></i></div><div><b>Fruitvoorraad</b><p>Koop 5 stuks voor je fruitschap.</p></div></div><button id="shopFruit">Koop · €10</button></div>
-        <div class="shop-card"><div class="item-info"><div class="item-art"><i class="product-dot milk"></i></div><div><b>Zuivelvoorraad</b><p>Koop 5 stuks voor je koeling.</p></div></div><button id="shopDairy">Koop · €15</button></div>
-        <div class="shop-card"><div class="item-info"><div class="item-art"><i class="product-dot bread"></i></div><div><b>Broodvoorraad</b><p>Koop 5 stuks voor je bakery.</p></div></div><button id="shopBakery">Koop · €12</button></div>
-      </div>
-    </section>
-
-    <section class="page" id="upgrades">
-      <div class="page-head"><div><div class="eyebrow">Investeer in groei</div><h2>Upgrades</h2><p class="sub">Maak je supermarkt groter en bedien meer klanten.</p></div></div>
-      <div class="card">
-        <div class="shop-card"><div><b>Grotere supermarkt</b><p>Verhoogt je level en trekt extra klanten aan.</p></div><button id="expandBtn">Koop · €150</button></div>
-        <div class="shop-card"><div><b>Reclamecampagne</b><p>Er komen blijvend meer klanten per ronde.</p></div><button id="advertBtn">Koop · €75</button></div>
-        <div class="shop-card"><div><b>Personeel aannemen</b><p>Een medewerker helpt je meer klanten te bedienen.</p></div><button id="staffBtn">Koop · €200</button></div>
-        <div class="shop-card"><div><b>Extra plantvak</b><p>Breid je kweektuin uit met een extra plek.</p></div><button id="plotBtn">Koop · €100</button></div>
-      </div>
-    </section>
-
-    <section class="page" id="statsPage">
-      <div class="page-head"><div><div class="eyebrow">Jouw voortgang</div><h2>Prestaties</h2><p class="sub">Bekijk hoe jouw supermarkt groeit.</p></div></div>
-      <div class="card">
-        <div class="mini-stats">
-          <div class="mini-stat"><span>Producten verkocht</span><strong id="statSold">0</strong></div>
-          <div class="mini-stat"><span>Geld verdiend</span><strong id="statRevenue">€0</strong></div>
-          <div class="mini-stat"><span>Geoogst</span><strong id="statHarvest">0</strong></div>
-        </div>
-        <div class="item-row"><div><b>Winkel level</b><small class="sub">Je huidige winkelstatus</small></div><strong id="statLevel">1</strong></div>
-        <div class="item-row"><div><b>Personeel</b><small class="sub">Medewerkers in dienst</small></div><strong id="statWorkers">0</strong></div>
-        <div class="item-row"><div><b>Plantvakken</b><small class="sub">Beschikbare tuinplekken</small></div><strong id="statPlots">6</strong></div>
-        <div class="action-grid" style="margin-top:14px">
-          <button class="action" id="saveBtn">Voortgang opslaan</button>
-          <button class="action secondary" id="resetBtn">Nieuw spel</button>
-        </div>
-        <div class="message" id="saveMessage">Je voortgang wordt ook automatisch opgeslagen op dit apparaat.</div>
-      </div>
-    </section>
-  </main>
+ </div>
+ <div class="panel">
+  <h2>Voorraad inkopen</h2>
+  <div class="qty" aria-label="Aantal inkopen">
+   <button class="active" data-qty="1">1×</button><button data-qty="3">3×</button><button data-qty="5">5×</button>
+  </div>
+  <div class="buyrow"><div><b>Fruit</b><small>€10 per pakket van 5</small></div><button onclick="buy('fruit')">Koop <span class="qtylabel">1×</span></button></div>
+  <div class="buyrow"><div><b>Zuivel</b><small>€15 per pakket van 5</small></div><button onclick="buy('milk')">Koop <span class="qtylabel">1×</span></button></div>
+  <div class="buyrow"><div><b>Brood</b><small>€12 per pakket van 5</small></div><button onclick="buy('bread')">Koop <span class="qtylabel">1×</span></button></div>
+  <div class="message" id="message">Welkom! Koop voorraad of begin met kweken.</div>
+ </div>
+</section>
+<section id="kweek" class="page">
+ <div class="panel"><h2>🌱 Jouw kweekkas</h2><p style="margin-top:-5px;color:#607563;font-size:13px">Plant een zaadje en wacht tot het vanzelf volgroeid is. Je hoeft niet steeds te klikken.</p>
+  <div class="garden-grid" id="plots"></div>
+ </div>
+ <div class="panel"><h2>Zaadjes kopen</h2>
+  <div class="seedrow"><div>🍎 <b>Appelzaad</b><small> — groeit in 15 sec.</small></div><button onclick="buySeed('apple')">€8</button></div>
+  <div class="seedrow"><div>🍌 <b>Bananenzaad</b><small> — groeit in 12 sec.</small></div><button onclick="buySeed('banana')">€7</button></div>
+  <div class="seedrow"><div>🌶️ <b>Peperzaad</b><small> — groeit in 20 sec.</small></div><button onclick="buySeed('pepper')">€12</button></div>
+ </div>
+</section>
+<section id="schapkweek" class="page">
+ <div class="panel"><h2>🌿 Geoogste planten</h2><p style="font-size:13px;color:#607563">Je zeldzaamste oogsten staan automatisch bovenaan.</p><div id="harvests" class="harvest-list"></div></div>
+</section>
+<section id="upgrades" class="page">
+ <div class="panel"><h2>🚀 Winkel uitbreiden</h2>
+  <div class="buyrow"><div><b>Grotere winkel</b><small>Meer klanten per ronde</small></div><button id="upgrade" onclick="expand()">€150</button></div>
+  <div class="buyrow"><div><b>Reclame</b><small>Extra klanten</small></div><button id="advert" onclick="advertise()">€75</button></div>
+  <div class="buyrow"><div><b>Personeel</b><small>Meer klanten bedienen</small></div><button id="staff" onclick="hire()">€200</button></div>
+  <div class="buyrow"><div><b>Extra kweekplek</b><small>Meer planten tegelijk</small></div><button id="plotUpgrade" onclick="addPlot()">€100</button></div>
+ </div>
+ <div class="panel"><h2>Jouw prestaties</h2><p>Personeel: <b id="workers">0</b></p><p>Klanten per ronde: <b id="customersCount">2</b></p><p>Totale verkopen: <b id="total">0</b></p><button class="light" onclick="save(true)">Voortgang opslaan</button></div>
+</section>
+</main><footer>Grocery Grow • Grow your business!</footer>
 </div>
-<div class="footer">Grocery Grow · Jouw supermarkt, jouw groei.</div>
+<div id="cosmicModal">
+ <div class="cosmic-box"><div class="big spark">🌌✨</div><h2>COSMIC MUTATIE!</h2><p>ONGELOOFLIJK! Je hebt een kosmisch zeldzame plant gekweekt!</p><div id="cosmicPlant" style="font-size:25px;font-weight:1000;margin:15px"></div><button class="gold" onclick="closeCosmic()">WOW!</button></div>
 </div>
-<div class="toast" id="toast"></div>
-
 <script>
-(() => {
-  const SAVE_KEY = "groceryGrow_v3";
-  const MUTATIONS = [
-    {name:"Golden",multiplier:3,weight:12},
-    {name:"Diamond",multiplier:8,weight:5},
-    {name:"Rainbow",multiplier:15,weight:2},
-    {name:"Cosmic",multiplier:30,weight:1}
-  ];
-  const BASE_VALUES = {apple:12,banana:15};
-  const COSTS = {fruit:10,dairy:15,bakery:12};
-  const state = {
-    money:100, level:1, sold:0, xp:0, workers:0, customers:2, revenue:0,
-    stock:{fruit:0,dairy:0,bakery:0}, seeds:{apple:3,banana:3},
-    plots:Array.from({length:6},()=>null), harvestSold:0, totalHarvested:0,
-    upgrades:{advert:0}
-  };
-  const $ = id => document.getElementById(id);
-  const money = n => "€" + Math.floor(n).toLocaleString("nl-NL");
-  let toastTimer;
-
-  function notify(message){
-    const el=$("toast"); el.textContent=message; el.classList.add("show");
-    clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove("show"),2200);
-  }
-  function message(id,text){ $(id).textContent=text; }
-  function save(silent=false){
-    try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));}
-    catch(e){message("saveMessage","Opslaan is niet beschikbaar in deze browser.");return;}
-    if(!silent){message("saveMessage","Je voortgang is opgeslagen.");notify("Voortgang opgeslagen");}
-  }
-  function load(){
-    try{
-      const data=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");
-      if(!data)return;
-      Object.assign(state,data);
-      state.stock={fruit:0,dairy:0,bakery:0,...(data.stock||{})};
-      state.seeds={apple:3,banana:3,...(data.seeds||{})};
-      state.upgrades={advert:0,...(data.upgrades||{})};
-      if(!Array.isArray(state.plots))state.plots=[];
-      while(state.plots.length<6)state.plots.push(null);
-    }catch(e){}
-  }
-  function update(){
-    $("money").textContent=money(state.money);
-    $("level").textContent=state.level;
-    $("sold").textContent=state.sold;
-    $("xp").textContent=state.xp;
-    $("fruitStock").textContent=state.stock.fruit+" op voorraad";
-    $("dairyStock").textContent=state.stock.dairy+" op voorraad";
-    $("bakeryStock").textContent=state.stock.bakery+" op voorraad";
-    $("customers").textContent=state.customers;
-    $("workers").textContent=state.workers;
-    $("revenue").textContent=money(state.revenue);
-    const progress=state.sold%10;
-    $("levelProgress").style.width=(progress*10)+"%";
-    $("levelText").textContent="Nog "+(10-progress)+" verkopen tot de volgende mijlpaal.";
-    $("seedCount").textContent="Appel "+state.seeds.apple+" · Banaan "+state.seeds.banana;
-    $("appleSeeds").textContent="Op voorraad: "+state.seeds.apple;
-    $("bananaSeeds").textContent="Op voorraad: "+state.seeds.banana;
-    $("harvestCount").textContent=state.harvestSold;
-    $("statSold").textContent=state.sold;
-    $("statRevenue").textContent=money(state.revenue);
-    $("statHarvest").textContent=state.totalHarvested;
-    $("statLevel").textContent=state.level;
-    $("statWorkers").textContent=state.workers;
-    $("statPlots").textContent=state.plots.length;
-    $("serveBtn").disabled=Object.values(state.stock).every(v=>v<=0);
-    $("buyAppleSeed").disabled=state.money<8;
-    $("buyBananaSeed").disabled=state.money<10;
-    $("expandBtn").disabled=state.money<150;
-    $("advertBtn").disabled=state.money<75;
-    $("staffBtn").disabled=state.money<200;
-    $("plotBtn").disabled=state.money<100;
-    renderPlots();
-  }
-  function buyStock(type){
-    const cost=COSTS[type];
-    if(state.money<cost){message("storeMessage","Niet genoeg geld. Verkoop eerst producten bij de kassa.");return;}
-    state.money-=cost;state.stock[type]+=5;
-    message("storeMessage","5 producten toegevoegd aan je "+({fruit:"fruitschap",dairy:"koeling",bakery:"broodschap"}[type])+".");
-    update();save(true);
-  }
-  function serveCustomers(){
-    let count=0,earned=0,goldenCount=0;
-    const values={fruit:9,dairy:12,bakery:10};
-    for(let i=0;i<state.customers;i++){
-      const available=Object.keys(state.stock).filter(k=>state.stock[k]>0);
-      if(!available.length)break;
-      const type=available[Math.floor(Math.random()*available.length)];
-      const isGolden=Math.random()<0.08;
-      state.stock[type]--;count++;
-      earned+=values[type]*(isGolden?3:1);
-      if(isGolden)goldenCount++;
-    }
-    if(!count){message("storeMessage","Je schappen zijn leeg. Koop eerst nieuwe voorraad.");return;}
-    state.money+=earned;state.revenue+=earned;state.sold+=count;state.xp+=count*2;
-    const oldLevel=state.level;
-    state.level=Math.max(state.level,1+Math.floor(state.sold/10));
-    if(state.level>oldLevel){state.customers+=1;notify("Level omhoog! Je winkel is nu level "+state.level+".");}
-    message("storeMessage",count+" klanten geholpen"+(goldenCount?", waaronder "+goldenCount+" Golden Customer(s)": "")+". Je verdiende "+money(earned)+".");
-    if(goldenCount)notify("Golden Customer! Extra hoge opbrengst.");
-    update();save(true);
-  }
-  function buySeed(type){
-    const cost=type==="apple"?8:10;
-    if(state.money<cost){notify("Niet genoeg geld.");return;}
-    state.money-=cost;state.seeds[type]++;update();save(true);
-    message("gardenMessage",(type==="apple"?"Appel":"Bananen")+"zaadje gekocht.");
-  }
-  function chooseMutation(){
-    const roll=Math.random()*100;
-    if(roll<1)return MUTATIONS[3];
-    if(roll<3)return MUTATIONS[2];
-    if(roll<8)return MUTATIONS[1];
-    if(roll<20)return MUTATIONS[0];
-    return null;
-  }
-  function renderPlots(){
-    const grid=$("plotGrid");grid.innerHTML="";
-    state.plots.forEach((plot,index)=>{
-      const el=document.createElement("div");
-      el.className="plot"+(!plot?" empty":"");
-      if(!plot){
-        el.innerHTML='<div class="soil"></div><b>Leeg plantvak</b><small>Kies een zaadje</small><div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center"><button type="button" data-seed="apple">APPEL</button><button type="button" data-seed="banana">BANAAN</button></div>';
-        el.querySelectorAll("button").forEach(btn=>btn.addEventListener("click",()=>plant(index,btn.dataset.seed)));
-      }else{
-        const cropName=plot.type==="apple"?"Appelboom":"Bananenplant";
-        const stageText=plot.stage===1?"Zaailing":plot.stage===2?"In groei":plot.stage===3?"Bijna klaar":"Klaar om te oogsten";
-        el.innerHTML='<div class="plant-shape"></div><div class="soil"></div><b>'+cropName+'</b><small>'+stageText+'</small><small>'+ (plot.watered?"Water gegeven":"Heeft water nodig") +'</small>';
-        if(plot.mutation)el.innerHTML+='<span class="mutation-tag">'+plot.mutation.name+'</span>';
-        const btn=document.createElement("button");
-        if(plot.stage>=4){btn.textContent="OOGSTEN";btn.addEventListener("click",()=>harvest(index));}
-        else if(!plot.watered){btn.textContent="WATER GEVEN";btn.addEventListener("click",()=>water(index));}
-        else{btn.textContent="GROEIT...";btn.disabled=true;}
-        el.appendChild(btn);
-      }
-      grid.appendChild(el);
-    });
-  }
-  function plant(index,type){
-    if(state.plots[index])return;
-    if(state.seeds[type]<=0){notify("Je hebt geen "+(type==="apple"?"appel":"banaan")+"zaadjes meer.");return;}
-    state.seeds[type]--;
-    state.plots[index]={type,stage:1,watered:false,mutation:null};
-    message("gardenMessage",(type==="apple"?"Appel":"Banaan")+" geplant. Geef water om te groeien.");
-    update();save(true);
-  }
-  function water(index){
-    const plot=state.plots[index];if(!plot||plot.watered||plot.stage>=4)return;
-    plot.watered=true;
-    plot.stage++;
-    plot.watered=false;
-    if(plot.stage>=4)plot.mutation=chooseMutation();
-    message("gardenMessage","Je plant groeit een stap verder. Kom terug om opnieuw water te geven.");
-    update();save(true);
-  }
-  function harvest(index){
-    const plot=state.plots[index];if(!plot||plot.stage<4)return;
-    const mutation=plot.mutation;
-    const base=BASE_VALUES[plot.type];
-    const value=base*(mutation?mutation.multiplier:1);
-    const product=plot.type==="apple"?"appel":"banaan";
-    state.money+=value;state.revenue+=value;state.harvestSold++;state.totalHarvested++;state.xp+=10;
-    state.plots[index]=null;
-    message("gardenMessage","Je hebt een "+(mutation?mutation.name+" ":"")+product+" geoogst en verkocht voor "+money(value)+".");
-    update();save(true);
-  }
-  function upgrade(kind){
-    const settings={
-      expand:{cost:150,run:()=>{state.level++;state.customers+=2;return "Je supermarkt is uitgebreid. Er komen meer klanten.";}},
-      advert:{cost:75,run:()=>{state.customers+=2;state.upgrades.advert++;return "Je reclamecampagne trekt extra klanten aan.";}},
-      staff:{cost:200,run:()=>{state.workers++;state.customers++;return "Nieuw personeelslid aangenomen.";}},
-      plot:{cost:100,run:()=>{state.plots.push(null);return "Er is een extra plantvak vrijgekomen.";}}
-    };
-    const item=settings[kind];
-    if(state.money<item.cost){notify("Niet genoeg geld voor deze upgrade.");return;}
-    state.money-=item.cost;const text=item.run();notify(text);update();save(true);
-  }
-  function showPage(id){
-    document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
-    document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
-  }
-  document.querySelectorAll(".nav-btn").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.page)));
-  $("buyFruit").addEventListener("click",()=>buyStock("fruit"));
-  $("buyDairy").addEventListener("click",()=>buyStock("dairy"));
-  $("buyBakery").addEventListener("click",()=>buyStock("bakery"));
-  $("shopFruit").addEventListener("click",()=>buyStock("fruit"));
-  $("shopDairy").addEventListener("click",()=>buyStock("dairy"));
-  $("shopBakery").addEventListener("click",()=>buyStock("bakery"));
-  $("serveBtn").addEventListener("click",serveCustomers);
-  $("buyAppleSeed").addEventListener("click",()=>buySeed("apple"));
-  $("buyBananaSeed").addEventListener("click",()=>buySeed("banana"));
-  $("expandBtn").addEventListener("click",()=>upgrade("expand"));
-  $("advertBtn").addEventListener("click",()=>upgrade("advert"));
-  $("staffBtn").addEventListener("click",()=>upgrade("staff"));
-  $("plotBtn").addEventListener("click",()=>upgrade("plot"));
-  $("saveBtn").addEventListener("click",()=>save(false));
-  $("resetBtn").addEventListener("click",()=>{
-    if(!window.confirm("Weet je zeker dat je een nieuw spel wilt beginnen? Je huidige voortgang wordt vervangen."))return;
-    localStorage.removeItem(SAVE_KEY);location.reload();
-  });
-  load();update();
-  setInterval(()=>save(true),15000);
-})();
+const cropInfo={
+ apple:{name:"Appel",icon:"🍎",time:15,seed:8,value:18},
+ banana:{name:"Banaan",icon:"🍌",time:12,seed:7,value:16},
+ pepper:{name:"Peper",icon:"🌶️",time:20,seed:12,value:28}
+};
+const rarityOrder={Cosmic:6,Rainbow:5,Diamond:4,Gold:3,Frozen:2,Normal:1};
+const mutationInfo={
+ Normal:{mult:1,label:"Normaal"},
+ Frozen:{mult:2,label:"Frozen"},
+ Gold:{mult:3,label:"Golden"},
+ Diamond:{mult:8,label:"Diamond"},
+ Rainbow:{mult:15,label:"Rainbow"},
+ Cosmic:{mult:30,label:"Cosmic"}
+};
+let money=100,level=1,sold=0,workers=0,customers=2,stock={fruit:0,milk:0,bread:0};
+let selectedQty=1,plots=[null,null],harvests=[];
+let nextPlotCost=100;
+const storeCost={fruit:10,milk:15,bread:12},storeNames={fruit:"fruit",milk:"zuivel",bread:"brood"},prices={fruit:6,milk:9,bread:8};
+function say(t){document.getElementById("message").textContent=t}
+function update(){
+ document.getElementById("money").textContent="€"+money;
+ document.getElementById("level").textContent=level;
+ document.getElementById("sold").textContent=sold;
+ for(const k of Object.keys(stock))document.getElementById(k).textContent=stock[k]+" op voorraad";
+ document.getElementById("workers").textContent=workers;
+ document.getElementById("customersCount").textContent=customers;
+ document.getElementById("total").textContent=sold;
+ document.getElementById("upgrade").disabled=money<150;
+ document.getElementById("advert").disabled=money<75;
+ document.getElementById("staff").disabled=money<200;
+ document.getElementById("plotUpgrade").disabled=money<nextPlotCost;
+ document.getElementById("plotUpgrade").textContent="€"+nextPlotCost;
+ document.querySelectorAll(".qtylabel").forEach(e=>e.textContent=selectedQty+"×");
+ renderPlots();renderHarvests();
+}
+function buy(type){
+ const amount=5*selectedQty,cost=storeCost[type]*selectedQty;
+ if(money<cost){say("Niet genoeg geld voor dit pakket!");return}
+ money-=cost;stock[type]+=amount;say("Je kocht "+amount+" stuks "+storeNames[type]+".");update();
+}
+function sell(){
+ let count=0,earned=0;
+ for(let i=0;i<customers;i++){
+  const available=Object.keys(stock).filter(k=>stock[k]>0);
+  if(!available.length)break;
+  const type=available[Math.floor(Math.random()*available.length)];
+  stock[type]--;count++;earned+=prices[type]+3;
+ }
+ if(!count){say("Je schappen zijn leeg! Koop eerst voorraad.");return}
+ money+=earned;sold+=count;say(count+" producten verkocht! Je verdiende €"+earned+".");
+ if(sold>=10 && Math.floor((sold-count)/10)<Math.floor(sold/10)){level++;customers++;say("LEVEL UP! Je winkel is nu level "+level+"!")}
+ update();
+}
+function buySeed(type){
+ const c=cropInfo[type];
+ if(money<c.seed){say("Niet genoeg geld voor dit zaadje.");return}
+ if(!plots.some(p=>p===null)){say("Alle kweekplekken zijn bezet. Breid je kas uit!");return}
+ money-=c.seed;
+ const index=plots.findIndex(p=>p===null);
+ plots[index]={type,plantedAt:Date.now(),readyAt:Date.now()+c.time*1000};
+ say(c.name+" geplant! Het groeit vanzelf in "+c.time+" seconden.");
+ update();
+}
+function growth(p){return Math.min(1,Math.max(0,(Date.now()-p.plantedAt)/(p.readyAt-p.plantedAt)))}
+function renderPlots(){
+ const el=document.getElementById("plots");el.innerHTML="";
+ plots.forEach((p,i)=>{
+  const div=document.createElement("div");div.className="plot";
+  if(!p){div.innerHTML='<h3>Kweekplek '+(i+1)+'</h3><div class="plant">🟫</div><small>Koop een zaadje om hier te planten.</small>';el.appendChild(div);return}
+  const c=cropInfo[p.type],g=growth(p),left=Math.max(0,Math.ceil((p.readyAt-Date.now())/1000));
+  const icon=g>=1?c.icon:(g>.55?"🌿":g>.2?"🌱":"🟫");
+  div.innerHTML='<h3>Kweekplek '+(i+1)+'</h3><div class="plant">'+icon+'</div><b>'+c.name+'</b><div class="bar"><i style="width:'+(g*100)+'%"></i></div><small>'+(g>=1?'Volgroeid! Klaar om te oogsten.':'Groeit vanzelf… nog '+left+' sec.')+'</small><button '+(g<1?'disabled':'')+' onclick="harvest('+i+')">Oogsten</button>';
+  el.appendChild(div);
+ });
+}
+function rollMutation(){
+ const r=Math.random();
+ if(r<0.008)return "Cosmic";
+ if(r<0.028)return "Rainbow";
+ if(r<0.068)return "Diamond";
+ if(r<0.148)return "Gold";
+ if(r<0.258)return "Frozen";
+ return "Normal";
+}
+function harvest(i){
+ const p=plots[i];if(!p||growth(p)<1)return;
+ const type=p.type,c=cropInfo[type],mutation=rollMutation(),m=mutationInfo[mutation];
+ const item={id:Date.now()+Math.random(),type,mutation,name:(mutation==="Frozen"?"Frozen ":"") + (mutation==="Gold"?"Golden ":"") + c.name,icon:mutation==="Frozen"?"🧊"+c.icon:c.icon,value:c.value*m.mult,createdAt:Date.now()};
+ harvests.push(item);plots[i]=null;
+ say("Je hebt "+item.name+" geoogst! Waarde: €"+item.value+".");
+ if(mutation==="Cosmic"){
+  document.getElementById("cosmicPlant").textContent=item.icon+" "+item.name;
+  document.getElementById("cosmicModal").classList.add("show");
+ }
+ update();save(false);
+}
+function closeCosmic(){document.getElementById("cosmicModal").classList.remove("show")}
+function renderHarvests(){
+ const el=document.getElementById("harvests");if(!el)return;
+ const sorted=[...harvests].sort((a,b)=>(rarityOrder[b.mutation]||1)-(rarityOrder[a.mutation]||1)||b.createdAt-a.createdAt);
+ if(!sorted.length){el.innerHTML='<div class="message">Je hebt nog niets geoogst. Je eerste plant komt hier te staan!</div>';return}
+ el.innerHTML="";
+ sorted.forEach(item=>{
+  const div=document.createElement("div");div.className="harvest-item "+({Cosmic:"cosmic",Rainbow:"rainbow",Diamond:"diamond",Gold:"goldmut",Frozen:"frozen"}[item.mutation]||"");
+  div.innerHTML='<div class="icon">'+item.icon+'</div><div class="details"><strong>'+item.name+'</strong><small class="rarity">'+mutationInfo[item.mutation].label+' • waarde €'+item.value+'</small></div>';
+  el.appendChild(div);
+ });
+}
+function expand(){if(money<150)return;money-=150;level++;customers+=2;say("Je supermarkt is uitgebreid!");update()}
+function advertise(){if(money<75)return;money-=75;customers+=2;say("Reclamecampagne gestart!");update()}
+function hire(){if(money<200)return;money-=200;workers++;customers++;say("Nieuw personeelslid aangenomen!");update()}
+function addPlot(){if(money<nextPlotCost)return;money-=nextPlotCost;plots.push(null);nextPlotCost=Math.round(nextPlotCost*1.7);say("Een extra kweekplek gekocht!");update()}
+function save(showMessage){
+ localStorage.setItem("groceryGrowSave",JSON.stringify({money,level,sold,workers,customers,stock,plots,harvests,nextPlotCost}));
+ if(showMessage)say("Voortgang opgeslagen!");
+}
+function load(){
+ try{
+  const d=JSON.parse(localStorage.getItem("groceryGrowSave"));if(!d)return;
+  money=d.money??money;level=d.level??level;sold=d.sold??sold;workers=d.workers??workers;customers=d.customers??customers;
+  stock=d.stock??stock;plots=d.plots??plots;harvests=d.harvests??harvests;nextPlotCost=d.nextPlotCost??nextPlotCost;
+ }catch(e){}
+}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll("[data-page]").forEach(x=>x.classList.toggle("active",x===b));
+ document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===b.dataset.page));
+}));
+document.querySelectorAll("[data-qty]").forEach(b=>b.addEventListener("click",()=>{
+ selectedQty=Number(b.dataset.qty);document.querySelectorAll("[data-qty]").forEach(x=>x.classList.toggle("active",x===b));update();
+}));
+load();update();
+setInterval(()=>{renderPlots();save(false)},500);
 </script>
 </body>
 </html>
