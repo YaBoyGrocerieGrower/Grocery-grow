@@ -3,65 +3,61 @@
 <html lang="nl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#153d2b">
 <title>Grocery Grow</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap');
 :root{--forest:#153d2b;--green:#28794b;--mint:#e7f4e9;--lime:#a8d66d;--cream:#f6f7ef;--ink:#20352a;--muted:#718177;--gold:#eab94e;--line:#e4eae2;--shadow:0 12px 32px #193b2510}
 *{box-sizing:border-box}
-body{margin:0;background:#edf2eb;color:var(--ink);font-family:"Nunito Sans",system-ui,sans-serif}
+body{margin:0;background:#edf2eb;color:var(--ink);font-family:"Nunito Sans",sans-serif}
 button,select{font:inherit;cursor:pointer;border:0}
-button:focus-visible,select:focus-visible{outline:3px solid #e6b64b;outline-offset:3px}
-.app{max-width:1440px;margin:auto;min-height:100vh}
-.topbar{background:var(--forest);color:white;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;position:sticky;top:0;z-index:10;box-shadow:0 4px 18px #102e1e30}
-.brand{display:flex;align-items:center;gap:12px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.app{max-width:1450px;margin:auto;min-height:100vh}
+.topbar{background:var(--forest);color:white;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:10;box-shadow:0 4px 18px #102e1e30}
+.brand{display:flex;align-items:center;gap:11px}
 .brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#b9df7d,#6cae55);display:grid;place-items:center;color:#173c29;font-size:22px;font-weight:900}
 .brand h1{font-size:20px;line-height:1;margin:0;font-weight:900}
 .brand small{display:block;color:#c7dfcc;font-size:10px;margin-top:4px;letter-spacing:1.3px;font-weight:800}
-.stats{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
-.stat{background:#ffffff14;border:1px solid #ffffff20;border-radius:11px;padding:7px 11px;min-width:65px}
+.stats{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.stat{background:#ffffff14;border:1px solid #ffffff20;border-radius:11px;padding:7px 10px;min-width:58px}
 .stat span{display:block;color:#c5ddca;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.7px}
-.stat strong{font-size:15px}
-.xp-stat{min-width:145px}
+.stat strong{font-size:14px}
+.xp-stat{min-width:135px}
 .xp-line{height:6px;background:#ffffff25;border-radius:8px;margin-top:5px;overflow:hidden}
-.xp-line div{height:100%;width:0;background:#b9e77d;border-radius:8px;transition:width .3s}
+.xp-line div{height:100%;width:0;background:#b9e77d;border-radius:8px}
 .gem-count{color:#8ce9f4}
-.language-select{background:#ffffff18;color:white;border:1px solid #ffffff40;border-radius:9px;padding:7px;font-size:11px;font-weight:800}
-.language-select option{color:#20352a}
-.layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:18px;padding:18px}
-.sidebar{background:white;border:1px solid var(--line);border-radius:20px;padding:11px;height:max-content;box-shadow:var(--shadow);position:sticky;top:90px}
-.nav-btn{width:100%;display:flex;align-items:center;gap:11px;padding:12px;border-radius:12px;background:transparent;color:#53675a;font-weight:900;text-align:left;margin:3px 0}
-.nav-icon{width:29px;height:29px;border-radius:9px;background:#edf5ed;display:grid;place-items:center;color:#34764a;font-size:11px;font-weight:900}
+.layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:17px;padding:18px}
+.sidebar{background:white;border:1px solid var(--line);border-radius:20px;padding:10px;height:max-content;box-shadow:var(--shadow);position:sticky;top:90px}
+.nav-btn{width:100%;display:flex;align-items:center;gap:10px;padding:11px;border-radius:12px;background:transparent;color:#53675a;font-weight:900;text-align:left;margin:3px 0}
+.nav-icon{width:29px;height:29px;border-radius:9px;background:#edf5ed;display:grid;place-items:center;color:#34764a;font-size:10px;font-weight:900}
 .nav-btn.active{background:#e8f4e8;color:#1c6038}
 .nav-btn.active .nav-icon{background:#cfe8cc}
 .side-note{border-top:1px solid var(--line);margin-top:12px;padding:13px 8px 5px;color:var(--muted);font-size:11px;line-height:1.5}
 main{min-width:0}
-.page{display:none}
-.page.active{display:block}
+.page{display:none}.page.active{display:block}
 .page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:2px 0 16px}
-.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:#71907a;font-weight:900}
+.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.3px;color:#71907a;font-weight:900}
 h2{font-size:26px;margin:3px 0 0;line-height:1.15}
 .sub{color:var(--muted);font-size:12px;margin:5px 0 0}
-.card{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:var(--shadow);margin-bottom:14px}
-.section-title{font-size:16px;font-weight:900;margin:0 0 12px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+.section-title{font-size:16px;font-weight:900;margin:0 0 11px}
 .message{background:#f0f7ef;border:1px solid #deebdc;color:#42654a;padding:11px 13px;border-radius:10px;font-size:12px;font-weight:800;margin-top:12px;min-height:40px}
-.garden-top{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.garden-summary{background:#e9f4e7;border-radius:14px;padding:12px}
-.garden-summary strong{font-size:19px;display:block}
+.garden-top{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+.garden-summary{background:#e9f4e7;border-radius:14px;padding:11px}
+.garden-summary strong{font-size:18px;display:block}
 .garden-summary small{font-size:10px;color:var(--muted)}
-.plot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
-.plot{background:linear-gradient(#c9a477,#a77b51);border:4px solid #89613f;border-radius:14px;min-height:165px;padding:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:white;box-shadow:inset 0 5px 0 #ffffff20;position:relative;overflow:hidden}
+.plot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.plot{background:linear-gradient(#c9a477,#a77b51);border:4px solid #89613f;border-radius:14px;min-height:160px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:white;box-shadow:inset 0 5px 0 #ffffff20;position:relative;overflow:hidden}
 .plot .soil{width:68px;height:23px;border-radius:50%;background:#65462f;margin:6px 0}
 .plant-shape{height:43px;width:38px;position:relative;margin-top:-3px;transform-origin:bottom;animation:sway 3s ease-in-out infinite}
 .plant-shape:before{content:"";position:absolute;width:8px;height:34px;background:#39824a;left:15px;top:7px;border-radius:6px}
 .plant-shape:after{content:"";position:absolute;width:20px;height:12px;background:#6fb65d;border-radius:100% 0 100% 0;left:0;top:12px;transform:rotate(-20deg);box-shadow:18px -7px 0 #80c86b}
 .plot small{font-size:9px;color:#f7e9d6;font-weight:900}
 .plot b{font-size:11px}
-.plot button{margin-top:7px;background:#fff;color:#365b39;padding:7px 10px;border-radius:8px;font-size:10px;font-weight:900}
-.plot.empty{background:linear-gradient(#c9a477,#a77b51)}
+.plot button{margin-top:7px;background:white;color:#365b39;padding:7px 9px;border-radius:8px;font-size:10px;font-weight:900}
 .plot.empty .plant-shape{display:none}
-.plot .seed-choices{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:5px}
+.seed-choices{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:5px}
 .plot .seed-choices button{font-size:9px;padding:6px}
 .plot.golden .plant-shape{animation:goldenGlow 1.5s infinite}
 .plot.diamond .plant-shape{animation:diamondGlow 1.3s infinite}
@@ -69,94 +65,119 @@ h2{font-size:26px;margin:3px 0 0;line-height:1.15}
 .plot.frozen .plant-shape{animation:frozenGlow 1.5s infinite}
 .plot.cosmic .plant-shape{animation:cosmicGlow 1.5s infinite}
 .plot.electric .plant-shape{animation:electricGlow .55s infinite}
-.plot.electric{animation:lightning .7s infinite}
+.plot.magma .plant-shape{animation:magmaGlow 1s infinite}
+.plot.toxic .plant-shape{animation:toxicGlow 1.4s infinite}
+.plot.plasma .plant-shape{animation:plasmaGlow 1.1s infinite}
+.plot.ancient .plant-shape{animation:ancientGlow 1.5s infinite}
+.plot.glitched .plant-shape{animation:glitchGlow .5s infinite}
 .plot.golden{background:linear-gradient(#cba64d,#956b27)}
 .plot.diamond{background:linear-gradient(#9bd7e8,#548ba5)}
 .plot.rainbow{background:linear-gradient(120deg,#d8799e,#8c9ce5,#75c9a1,#e5c46e)}
 .plot.frozen{background:linear-gradient(#bce9f5,#679ebd)}
 .plot.cosmic{background:linear-gradient(#47366e,#1e2756)}
 .plot.electric{background:linear-gradient(#344d89,#29315d)}
-.plot.christmas .plant-shape:after{background:#d8e9b8;box-shadow:0 10px 0 #6da65a,0 20px 0 #438b48}
+.plot.magma{background:linear-gradient(#ff9a42,#9e3026)}
+.plot.toxic{background:linear-gradient(#9ad64f,#28552c)}
+.plot.plasma{background:linear-gradient(#ee82d4,#613eaa)}
+.plot.ancient{background:linear-gradient(#d7b76d,#72502c)}
+.plot.glitched{background:linear-gradient(120deg,#4a4b9e,#202039,#a34c9c)}
 .progress{height:8px;background:#e8eee6;border-radius:10px;overflow:hidden;margin:8px 0 5px}
 .progress>div{height:100%;background:linear-gradient(90deg,#69b96c,#b3d76c);width:0;transition:width .25s}
 .mutation-tag{display:inline-block;background:#fff2c9;color:#79571a;border-radius:20px;padding:3px 7px;font-size:9px;font-weight:900;margin-top:4px}
 .list{display:grid;gap:8px}
-.item-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.item-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .item-row:last-child{border:0}
 .item-info{display:flex;align-items:center;gap:10px;min-width:0}
-.item-art{width:44px;height:44px;border-radius:12px;background:#edf5e9;display:grid;place-items:center;flex:none}
+.item-art{width:43px;height:43px;border-radius:12px;background:#edf5e9;display:grid;place-items:center;flex:none}
 .item-info b{display:block;font-size:13px}
 .item-info small{color:var(--muted);font-size:10px}
-.shop-card{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:9px}
+.shop-card{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:13px;padding:11px;margin-bottom:9px}
 .shop-card p{margin:3px 0;color:var(--muted);font-size:10px}
-.shop-card button,.garden-upgrade button,.boost-card button,.action{background:#28794b;color:white;border-radius:9px;padding:9px 12px;font-size:11px;font-weight:900;white-space:nowrap}
-.shop-card button:disabled,.garden-upgrade button:disabled,.boost-card button:disabled{opacity:.4;cursor:not-allowed}
+.shop-card button,.garden-upgrade button,.boost-card button,.action{background:#28794b;color:white;border-radius:9px;padding:9px 11px;font-size:11px;font-weight:900;white-space:nowrap}
 .garden-upgrades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.garden-upgrade{background:#f4faf4;border:1px solid #dcebdd;border-radius:13px;padding:13px}
+.garden-upgrade{background:#f4faf4;border:1px solid #dcebdd;border-radius:13px;padding:12px}
 .garden-upgrade b{font-size:13px}
 .garden-upgrade p{font-size:10px;color:var(--muted);margin:4px 0 9px;min-height:30px}
-.harvest-card{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;border:1px solid var(--line);border-radius:12px;margin-top:8px;background:#f7faf5}
-.harvest-card.cosmic{background:linear-gradient(110deg,#302354,#7453a5,#263c70);color:white;border-color:#b58be8;box-shadow:0 0 18px #9b69e966;animation:cosmicPulse 1.5s infinite alternate}
-.harvest-card.frozen{background:linear-gradient(110deg,#e8f8ff,#b9e6f7);border-color:#8fcde6}
+.harvest-card{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;background:#f7faf5}
+.harvest-card.cosmic,.harvest-card.glitched{background:linear-gradient(110deg,#302354,#7453a5,#263c70);color:white;border-color:#b58be8}
+.harvest-card.frozen,.harvest-card.diamond{background:linear-gradient(110deg,#e8f8ff,#b9e6f7);border-color:#8fcde6}
+.harvest-card.magma{background:linear-gradient(110deg,#ffe0b0,#ff9a55)}
+.harvest-card.toxic{background:linear-gradient(110deg,#e6f6c6,#b6dc77)}
+.harvest-card.plasma{background:linear-gradient(110deg,#f8d7f0,#c79de9)}
+.harvest-card.ancient{background:linear-gradient(110deg,#f7edc9,#c8a55e)}
 .harvest-card .sub{color:inherit;opacity:.75}
-.mutation-art{width:28px;height:28px;border-radius:8px;position:relative;overflow:hidden}
-.gem-float{position:absolute;top:35%;width:17px;height:20px;background:linear-gradient(135deg,#fff,#62e5f1 45%,#237bbd);clip-path:polygon(50% 0,100% 35%,80% 100%,20% 100%,0 35%);animation:gemFloat 1.3s ease-out forwards;filter:drop-shadow(0 0 8px #61e7ff);pointer-events:none}
+.harvest-actions{display:flex;align-items:center;gap:7px}
+.harvest-actions button{background:#28794b;color:white;border-radius:8px;padding:7px 9px;font-size:10px;font-weight:900}
 .boost-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.boost-card{border:1px solid #dcebdd;background:linear-gradient(145deg,#f5fff3,#e5f4e5);border-radius:15px;padding:13px;position:relative;overflow:hidden}
+.boost-card{border:1px solid #dcebdd;background:linear-gradient(145deg,#f5fff3,#e5f4e5);border-radius:15px;padding:12px}
 .boost-card b{display:block;font-size:13px}
-.boost-card p{font-size:10px;color:var(--muted);min-height:32px}
+.boost-card p{font-size:10px;color:var(--muted);min-height:30px}
 .boost-timer{font-size:10px;color:#28794b;font-weight:900;margin-top:7px}
 .active-boost{background:#e9f8ff;border:1px solid #b9e7f4;border-radius:12px;padding:10px;margin-bottom:10px;font-size:11px;font-weight:900;color:#28647b}
-.challenge{border:1px solid var(--line);border-radius:13px;padding:13px;margin:9px 0;background:#fbfdf9}
-.challenge-head{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.challenge b{font-size:13px}
-.challenge small{display:block;color:var(--muted);font-size:10px;margin:4px 0}
-.challenge button{background:#28794b;color:white;padding:8px 11px;border-radius:8px;font-size:10px;font-weight:900}
-.challenge button:disabled{opacity:.4}
+.challenge,.daily-task{border:1px solid var(--line);border-radius:13px;padding:12px;margin:9px 0;background:#fbfdf9}
+.challenge-head,.daily-task-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.challenge b,.daily-task b{font-size:13px}
+.challenge small,.daily-task small{display:block;color:var(--muted);font-size:10px;margin:4px 0}
+.challenge button,.daily-task button{background:#28794b;color:white;padding:8px 11px;border-radius:8px;font-size:10px;font-weight:900}
 .action-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .action.secondary{background:#e8eee8;color:#385542}
+.season-panel{background:linear-gradient(130deg,#e5f4e5,#f7f8ee);border:1px solid #d5e7d3;border-radius:17px;padding:15px;margin-bottom:14px}
+.season-header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.season-title{font-size:20px;font-weight:900}
+.season-day{background:white;border-radius:10px;padding:8px 12px;font-size:11px;font-weight:900}
+.season-track{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:13px}
+.season-step{padding:9px 3px;border-radius:9px;text-align:center;background:#ffffffa8;border:1px solid #dce8da;font-size:10px;font-weight:900}
+.season-step.active{background:#28794b;color:white;border-color:#28794b}
+.season-info{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.season-info div{background:#ffffffb5;padding:11px;border-radius:11px}
+.season-info strong{display:block;font-size:13px}
+.season-info small{color:var(--muted);font-size:10px}
+.daily-seed{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px;border:1px solid var(--line);border-radius:12px;margin-top:8px}
+.daily-seed button,.daily-claim{background:#28794b;color:white;padding:9px 12px;border-radius:9px;font-size:10px;font-weight:900}
+.daily-claim:disabled{opacity:.45}
+.daily-reward{font-size:10px;font-weight:900;color:#28794b;margin-top:7px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#173d2b;color:white;padding:12px 18px;border-radius:12px;box-shadow:0 8px 24px #0002;transition:.25s;z-index:50;font-size:12px;font-weight:900;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.cosmic-pop{position:fixed;inset:0;display:none;place-items:center;background:#10152bdc;z-index:40;overflow:auto;padding:16px}
-.cosmic-pop.show{display:grid;animation:fade .35s}
-.cosmic-panel{position:relative;text-align:center;color:white;padding:34px 25px;border-radius:24px;background:radial-gradient(circle at 50% 35%,#9b69e9,#262052 55%,#11162d);border:2px solid #d6b7ff;box-shadow:0 0 50px #9b69e9aa;animation:cosmicPulse 1.2s infinite alternate;max-width:390px;width:100%}
-.cosmic-panel .close-x{position:absolute;right:12px;top:10px;background:#ffffff22;color:white;width:32px;height:32px;border-radius:50%;font-size:20px}
-.cosmic-panel strong{display:block;font-size:34px;letter-spacing:2px;text-shadow:0 0 16px #fff,0 0 28px #d3a6ff}
-.cosmic-panel .pop-art{height:115px;width:115px;border-radius:35px;margin:16px auto;background:radial-gradient(circle,#fff,#9b69e9 30%,#272052 70%);box-shadow:0 0 35px #d3a6ff;animation:cosmicGlow 1.2s infinite}
-.cosmic-panel span{display:block;margin-top:9px;font-weight:800;font-size:12px}
-.cosmic-panel .reward{background:#ffffff18;border:1px solid #ffffff30;border-radius:12px;padding:10px;margin-top:15px}
-.cosmic-panel .reward b{font-size:16px}
-.cosmic-panel .main-action{margin-top:16px;background:#f2c65e;color:#493712;border-radius:9px;padding:11px 20px;font-weight:900;width:100%}
-.mutation-spark{position:absolute;width:7px;height:7px;background:white;border-radius:50%;box-shadow:0 0 12px white;animation:sparkle 1.4s infinite}
+.popup{position:fixed;inset:0;display:none;place-items:center;background:#10152bdc;z-index:40;padding:16px}
+.popup.show{display:grid}
+.popup-panel{position:relative;text-align:center;color:white;padding:30px 24px;border-radius:24px;background:radial-gradient(circle at 50% 35%,#9b69e9,#262052 55%,#11162d);border:2px solid #d6b7ff;max-width:390px;width:100%}
+.popup-panel .close-x{position:absolute;right:12px;top:10px;background:#ffffff22;color:white;width:32px;height:32px;border-radius:50%;font-size:20px}
+.popup-panel strong{display:block;font-size:30px;letter-spacing:1px}
+.pop-art{height:100px;width:100px;border-radius:30px;margin:15px auto;background:radial-gradient(circle,#fff,#9b69e9 30%,#272052 70%);box-shadow:0 0 35px #d3a6ff}
+.popup-panel span{display:block;margin-top:9px;font-weight:800;font-size:12px}
+.popup-panel .reward{background:#ffffff18;border:1px solid #ffffff30;border-radius:12px;padding:10px;margin-top:15px}
+.popup-panel .main-action{margin-top:16px;background:#f2c65e;color:#493712;border-radius:9px;padding:11px 20px;font-weight:900;width:100%}
 .footer{text-align:center;padding:15px;color:#809184;font-size:10px}
-@keyframes cosmicPulse{from{transform:scale(1);filter:brightness(1)}to{transform:scale(1.035);filter:brightness(1.3)}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
-@keyframes goldenGlow{0%,100%{filter:drop-shadow(0 0 3px #f6d35d)}50%{filter:drop-shadow(0 0 15px #ffe16b) brightness(1.4)}}
-@keyframes diamondGlow{0%,100%{filter:drop-shadow(0 0 4px #8ee8ff)}50%{filter:drop-shadow(0 0 17px #fff) brightness(1.5)}}
-@keyframes rainbowGlow{0%{filter:hue-rotate(0deg) drop-shadow(0 0 5px #f88)}100%{filter:hue-rotate(360deg) drop-shadow(0 0 12px #8ff)}}
-@keyframes frozenGlow{0%,100%{filter:drop-shadow(0 0 4px #8be6ff)}50%{filter:drop-shadow(0 0 15px #fff) brightness(1.35)}}
-@keyframes electricGlow{0%,100%{filter:drop-shadow(0 0 4px #4bdcff)}50%{filter:drop-shadow(0 0 20px #a46cff) brightness(1.6)}}
-@keyframes cosmicGlow{0%,100%{filter:drop-shadow(0 0 5px #a66cff)}50%{filter:drop-shadow(0 0 20px #e1aaff) brightness(1.5)}}
-@keyframes gemFloat{0%{transform:translateY(12px) scale(.5);opacity:0}25%{opacity:1}100%{transform:translateY(-55px) scale(1.2);opacity:0}}
-@keyframes lightning{0%,100%{box-shadow:0 0 0 transparent}50%{box-shadow:0 0 35px #6ce8ff}}
-@keyframes sparkle{0%,100%{opacity:.1;transform:scale(.5)}50%{opacity:1;transform:scale(1.6)}}
+@keyframes goldenGlow{50%{filter:drop-shadow(0 0 15px #ffe16b) brightness(1.4)}}
+@keyframes diamondGlow{50%{filter:drop-shadow(0 0 17px #fff) brightness(1.5)}}
+@keyframes rainbowGlow{to{filter:hue-rotate(360deg) drop-shadow(0 0 12px #8ff)}}
+@keyframes frozenGlow{50%{filter:drop-shadow(0 0 15px #fff) brightness(1.35)}}
+@keyframes electricGlow{50%{filter:drop-shadow(0 0 20px #a46cff) brightness(1.6)}}
+@keyframes cosmicGlow{50%{filter:drop-shadow(0 0 20px #e1aaff) brightness(1.5)}}
+@keyframes magmaGlow{50%{filter:drop-shadow(0 0 20px #ff5b19) brightness(1.7)}}
+@keyframes toxicGlow{50%{filter:drop-shadow(0 0 17px #a6ff31) brightness(1.5)}}
+@keyframes plasmaGlow{50%{filter:drop-shadow(0 0 19px #ff79e5) brightness(1.6)}}
+@keyframes ancientGlow{50%{filter:drop-shadow(0 0 17px #e5c16d) brightness(1.5)}}
+@keyframes glitchGlow{50%{filter:hue-rotate(90deg) drop-shadow(0 0 15px #a56cff) brightness(1.5)}}
 @media(max-width:850px){
-.layout{grid-template-columns:1fr;padding:11px}.sidebar{position:static;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:6px}
+.layout{grid-template-columns:1fr;padding:11px}
+.sidebar{position:static;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:6px}
 .nav-btn{justify-content:center;flex-direction:column;gap:3px;padding:7px 2px;font-size:9px;text-align:center}
 .nav-icon{width:24px;height:24px}.side-note{display:none}
 .topbar{padding:10px;flex-wrap:wrap}.stats{justify-content:flex-start;width:100%}
-.stat{min-width:58px;padding:6px 8px}.stat strong{font-size:13px}
+.stat{min-width:55px;padding:6px 8px}.stat strong{font-size:12px}
 .brand h1{font-size:17px}.xp-stat{flex:1;min-width:120px}
 }
 @media(max-width:520px){
-.stats{gap:5px}.stat{min-width:52px}.stat span{font-size:8px}.stat strong{font-size:12px}
+.stats{gap:5px}.stat{min-width:50px}.stat span{font-size:8px}
 .brand-mark{width:34px;height:34px}.brand small{font-size:8px}
 .page-head h2{font-size:22px}.card{padding:12px}.plot-grid{gap:6px}
-.plot{min-height:145px;padding:5px}.garden-top{gap:6px}
+.plot{min-height:143px;padding:5px}.garden-top{gap:6px}
 .garden-summary{padding:9px}.garden-summary strong{font-size:15px}
 .garden-upgrades,.boost-grid{grid-template-columns:1fr}
 .plot .seed-choices button{padding:5px;font-size:8px}
+.season-title{font-size:17px}.season-info{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
@@ -169,43 +190,58 @@ h2{font-size:26px;margin:3px 0 0;line-height:1.15}
   <div class="stat"><span>Gems</span><strong class="gem-count" id="gems">0</strong></div>
   <div class="stat"><span>Level</span><strong id="level">1</strong></div>
   <div class="stat xp-stat"><span>XP <b id="xpText">0 / 100</b></span><div class="xp-line"><div id="xpBar"></div></div></div>
-  <select class="language-select" id="languageSelect" aria-label="Language">
-   <option value="nl">Nederlands</option><option value="en">English</option>
-  </select>
  </div>
 </header>
 
 <div class="layout">
 <aside class="sidebar">
- <button class="nav-btn active" data-page="garden"><span class="nav-icon">01</span><span>Kweektuin</span></button>
- <button class="nav-btn" data-page="achievements"><span class="nav-icon">02</span><span>Prestaties</span></button>
- <button class="nav-btn" data-page="shop"><span class="nav-icon">03</span><span>Zaadwinkel</span></button>
- <button class="nav-btn" data-page="upgrades"><span class="nav-icon">04</span><span>Upgrades</span></button>
- <button class="nav-btn" data-page="rare"><span class="nav-icon">05</span><span>Zeldzame zaden</span></button>
- <div class="side-note">Laat je kweektuin groeien, ontdek mutaties en verzamel Gems.</div>
+ <button class="nav-btn active" data-page="garden"><span class="nav-icon">01</span>Kweektuin</button>
+ <button class="nav-btn" data-page="achievements"><span class="nav-icon">02</span>Prestaties</button>
+ <button class="nav-btn" data-page="shop"><span class="nav-icon">03</span>Zaadwinkel</button>
+ <button class="nav-btn" data-page="upgrades"><span class="nav-icon">04</span>Upgrades</button>
+ <button class="nav-btn" data-page="rare"><span class="nav-icon">05</span>Zeldzame zaden</button>
+ <div class="side-note">Kweek gewassen, ontdek mutaties en bouw jouw eigen wereld.</div>
 </aside>
 
 <main>
 <section class="page active" id="garden">
- <div class="page-head"><div><div class="eyebrow">Verbouwen en oogsten</div><h2>Kweektuin</h2><p class="sub">Plant zaadjes, laat ze groeien en ontdek bijzondere mutaties.</p></div></div>
+ <div class="page-head"><div><div class="eyebrow">Verbouwen en oogsten</div><h2>Kweektuin</h2><p class="sub">Plant, oogst en ontdek bijzondere mutaties.</p></div></div>
  <div class="garden-top">
-  <div class="garden-summary"><span class="eyebrow">Zaadjes</span><strong id="seedCount">Appel 3 · Banaan 3</strong><small>Plant en oogst je gewassen.</small></div>
-  <div class="garden-summary"><span class="eyebrow">Geoogst</span><strong id="harvestCount">0</strong><small>Totaal geoogste gewassen.</small></div>
-  <div class="garden-summary"><span class="eyebrow">Gems</span><strong id="gardenGems">0</strong><small>Gebruik Gems voor upgrades.</small></div>
+  <div class="garden-summary"><span class="eyebrow">Zaadjes</span><strong id="seedCount">Appel 3 · Banaan 3</strong><small>Beschikbare zaden</small></div>
+  <div class="garden-summary"><span class="eyebrow">Geoogst</span><strong id="harvestCount">0</strong><small>Totaal geoogst</small></div>
+  <div class="garden-summary"><span class="eyebrow">Gems</span><strong id="gardenGems">0</strong><small>Je edelstenen</small></div>
  </div>
+
+ <div class="season-panel" id="seasonPanel"></div>
+
+ <div class="card">
+  <h3 class="section-title">Dagelijkse zaadselectie</h3>
+  <p class="sub">Iedere dag drie nieuwe soorten zaden. Claim ze gratis!</p>
+  <div id="dailySeedList"></div>
+  <button class="daily-claim" id="dailySeedClaim" style="margin-top:12px;width:100%">CLAIM DAGELIJKSE ZADEN</button>
+ </div>
+
+ <div class="card">
+  <h3 class="section-title">Dagelijkse opdrachten</h3>
+  <p class="sub">Voltooi opdrachten en verdien extra beloningen.</p>
+  <div id="dailyTaskList"></div>
+ </div>
+
  <div class="card">
   <h3 class="section-title">Jouw plantvakken</h3>
   <div class="plot-grid" id="plotGrid"></div>
   <div class="message" id="gardenMessage">Kies een leeg plantvak om een zaadje te planten.</div>
  </div>
+
  <div class="card">
   <h3 class="section-title">Mutaties en kansen</h3>
   <div class="list" id="mutationList"></div>
  </div>
+
  <div class="card">
   <h3 class="section-title">Kweekschap</h3>
-  <p class="sub">Je geoogste gewassen, gesorteerd op zeldzaamheid.</p>
-  <div id="harvestShelf"><p class="sub">Je hebt nog niets geoogst.</p></div>
+  <p class="sub">Bewaar je beste oogsten of verkoop ze voor Coins.</p>
+  <div id="harvestShelf"></div>
  </div>
 </section>
 
@@ -219,13 +255,9 @@ h2{font-size:26px;margin:3px 0 0;line-height:1.15}
   </div>
   <div class="item-row"><div><b>Level</b><small class="sub">Je huidige level</small></div><strong id="statLevel">1</strong></div>
   <div class="item-row"><div><b>Plantvakken</b><small class="sub">Beschikbare tuinplekken</small></div><strong id="statPlots">6</strong></div>
-  <div class="item-row"><div><b>Geld verdiend</b><small class="sub">Totale opbrengst uit oogsten</small></div><strong id="statRevenue">€0</strong></div>
+  <div class="item-row"><div><b>Geld verdiend</b><small class="sub">Totale oogstopbrengst</small></div><strong id="statRevenue">€0</strong></div>
  </div>
- <div class="card">
-  <h3 class="section-title">Gem challenges</h3>
-  <p class="sub">Er zijn drie opdrachten. Voltooi ze om Gems te verdienen.</p>
-  <div id="challengeList"></div>
- </div>
+ <div class="card"><h3 class="section-title">Gem challenges</h3><div id="challengeList"></div></div>
  <div class="card">
   <h3 class="section-title">Opslaan en instellingen</h3>
   <p class="sub" id="saveStatus">Automatisch opslaan staat aan.</p>
@@ -233,38 +265,28 @@ h2{font-size:26px;margin:3px 0 0;line-height:1.15}
    <button class="action" id="saveBtn">Voortgang opslaan</button>
    <button class="action secondary" id="resetBtn">Opnieuw beginnen</button>
   </div>
-  <div class="message" id="saveMessage">Je voortgang wordt automatisch opgeslagen op dit apparaat.</div>
+  <div class="message" id="saveMessage">Je voortgang wordt automatisch opgeslagen.</div>
  </div>
 </section>
 
 <section class="page" id="shop">
  <div class="page-head"><div><div class="eyebrow">Ontdek nieuwe gewassen</div><h2>Zaadwinkel</h2><p class="sub">Koop zaadjes en breid je verzameling uit.</p></div></div>
- <div class="card">
-  <h3 class="section-title">Gewone zaadjes</h3>
-  <div id="seedShop"></div>
- </div>
+ <div class="card"><h3 class="section-title">Gewone zaadjes</h3><div id="seedShop"></div></div>
 </section>
 
 <section class="page" id="upgrades">
  <div class="page-head"><div><div class="eyebrow">Investeer in groei</div><h2>Upgrades</h2><p class="sub">Verbeter je tuin met munten en Gems.</p></div></div>
- <div class="card">
-  <h3 class="section-title">Permanente upgrades</h3>
-  <div class="garden-upgrades" id="upgradeList"></div>
- </div>
+ <div class="card"><h3 class="section-title">Permanente upgrades</h3><div class="garden-upgrades" id="upgradeList"></div></div>
  <div class="card">
   <h3 class="section-title">Tijdelijke boosts</h3>
-  <p class="sub">Activeer tijdelijke boosts met je Gems.</p>
   <div id="activeBoosts"></div>
   <div class="boost-grid" id="boostList"></div>
  </div>
 </section>
 
 <section class="page" id="rare">
- <div class="page-head"><div><div class="eyebrow">Speciale verzameling</div><h2>Zeldzame zaden</h2><p class="sub">De meest bijzondere gewassen uit Grocery Grow.</p></div></div>
- <div class="card">
-  <h3 class="section-title">Zeldzame zaadcollectie</h3>
-  <div id="rareSeedShop"></div>
- </div>
+ <div class="page-head"><div><div class="eyebrow">Speciale verzameling</div><h2>Zeldzame zaden</h2><p class="sub">De meest bijzondere gewassen.</p></div></div>
+ <div class="card"><h3 class="section-title">Zeldzame zaadcollectie</h3><div id="rareSeedShop"></div></div>
 </section>
 </main>
 </div>
@@ -272,22 +294,20 @@ h2{font-size:26px;margin:3px 0 0;line-height:1.15}
 </div>
 
 <div class="toast" id="toast"></div>
-
-<div class="cosmic-pop" id="mutationPop">
- <div class="cosmic-panel" id="mutationPanel">
-  <button class="close-x" id="mutationClose" aria-label="Sluiten">×</button>
-  <div class="eyebrow" id="mutationRarity" style="color:#e5d5ff">ULTRA RARE MUTATION</div>
+<div class="popup" id="mutationPop">
+ <div class="popup-panel" id="mutationPanel">
+  <button class="close-x" id="mutationClose">×</button>
+  <div class="eyebrow" id="mutationRarity">ULTRA RARE MUTATION</div>
   <div class="pop-art" id="mutationArt"></div>
-  <strong id="mutationTitle">COSMIC SEED!</strong>
+  <strong id="mutationTitle">NEW MUTATION!</strong>
   <span id="mutationText">Een bijzondere mutatie ontdekt!</span>
   <div class="reward"><small>DISCOVERY REWARD</small><b id="mutationReward">Bonus XP</b></div>
-  <button class="main-action" id="mutationOkay">AWESOME!</button>
+  <button class="main-action" id="mutationOkay">GEWELDIG!</button>
  </div>
 </div>
-
-<div class="cosmic-pop" id="offlinePop">
- <div class="cosmic-panel">
-  <button class="close-x" id="offlineCloseX" aria-label="Sluiten">×</button>
+<div class="popup" id="offlinePop">
+ <div class="popup-panel">
+  <button class="close-x" id="offlineCloseX">×</button>
   <div class="eyebrow">GROCERY GROW</div>
   <div class="pop-art"></div>
   <strong>WELKOM TERUG</strong>
@@ -297,176 +317,176 @@ h2{font-size:26px;margin:3px 0 0;line-height:1.15}
 </div>
 
 <script>
-
 "use strict";
 (()=>{
-const SAVE_KEY="groceryGrow_v5";
+const SAVE_KEY="groceryGrow_v6";
 const $=id=>document.getElementById(id);
 const now=()=>Date.now();
-const money=n=>"€"+Math.floor(n).toLocaleString(state.language==="nl"?"nl-NL":"en-GB");
+let state,toastTimer,lastPopup=0;
 
 const CROPS={
- apple:{name:"Appelboom",product:"Appel",grow:60000,value:12,cost:8,unlock:1,xp:5,rarity:"Common"},
- banana:{name:"Bananenplant",product:"Banaan",grow:70000,value:15,cost:10,unlock:1,xp:8,rarity:"Common"},
- pepper:{name:"Peperplant",product:"Peper",grow:85000,value:25,cost:18,unlock:5,xp:15,rarity:"Uncommon"},
- strawberry:{name:"Aardbeiplant",product:"Aardbei",grow:100000,value:40,cost:30,unlock:10,xp:25,rarity:"Rare"},
- watermelon:{name:"Watermeloenplant",product:"Watermeloen",grow:130000,value:70,cost:50,unlock:15,xp:40,rarity:"Epic"},
- christmas:{name:"Christmas Tree",product:"Christmas Tree",grow:170000,value:110,cost:80,unlock:20,xp:60,rarity:"Epic"},
- candy:{name:"Candy Cane Tree",product:"Candy Cane",grow:220000,value:160,cost:120,unlock:25,xp:85,rarity:"Legendary"},
- pumpkin:{name:"Moon Pumpkin",product:"Moon Pumpkin",grow:260000,value:230,cost:180,unlock:30,xp:110,rarity:"Mythic",rare:true},
- moonflower:{name:"Moonflower",product:"Moonflower",grow:310000,value:320,cost:260,unlock:35,xp:145,rarity:"Mythic",rare:true},
- crystal:{name:"Crystal Fruit",product:"Crystal Fruit",grow:370000,value:450,cost:380,unlock:40,xp:190,rarity:"Legendary",rare:true},
- dragon:{name:"Dragon Fruit Tree",product:"Dragon Fruit",grow:450000,value:650,cost:550,unlock:45,xp:250,rarity:"Legendary",rare:true}
+ apple:{name:"Appelboom",product:"Appel",grow:45000,value:14,cost:8,unlock:1,xp:8,rarity:"Common"},
+ banana:{name:"Bananenplant",product:"Banaan",grow:50000,value:18,cost:10,unlock:1,xp:10,rarity:"Common"},
+ pepper:{name:"Peperplant",product:"Peper",grow:55000,value:34,cost:20,unlock:3,xp:18,rarity:"Uncommon"},
+ strawberry:{name:"Aardbeiplant",product:"Aardbei",grow:65000,value:55,cost:32,unlock:5,xp:28,rarity:"Rare"},
+ watermelon:{name:"Watermeloenplant",product:"Watermeloen",grow:80000,value:95,cost:55,unlock:8,xp:42,rarity:"Epic"},
+ christmas:{name:"Christmas Tree",product:"Christmas Tree",grow:95000,value:145,cost:85,unlock:11,xp:58,rarity:"Epic"},
+ candy:{name:"Candy Cane Tree",product:"Candy Cane",grow:110000,value:220,cost:130,unlock:14,xp:78,rarity:"Legendary"},
+ pumpkin:{name:"Moon Pumpkin",product:"Moon Pumpkin",grow:125000,value:310,cost:190,unlock:17,xp:105,rarity:"Mythic",rare:true},
+ moonflower:{name:"Moonflower",product:"Moonflower",grow:140000,value:440,cost:280,unlock:20,xp:135,rarity:"Mythic",rare:true},
+ crystal:{name:"Crystal Fruit",product:"Crystal Fruit",grow:155000,value:620,cost:410,unlock:23,xp:170,rarity:"Legendary",rare:true},
+ dragon:{name:"Dragon Fruit Tree",product:"Dragon Fruit",grow:175000,value:900,cost:580,unlock:26,xp:220,rarity:"Legendary",rare:true},
+ blossom:{name:"Blossom Tree",product:"Blossom Fruit",grow:80000,value:180,cost:0,unlock:1,xp:65,rarity:"Seasonal",season:"spring",seasonal:true},
+ sunfruit:{name:"Sunfruit Tree",product:"Sunfruit",grow:95000,value:250,cost:0,unlock:1,xp:85,rarity:"Seasonal",season:"summer",seasonal:true},
+ harvestpumpkin:{name:"Harvest Pumpkin",product:"Harvest Pumpkin",grow:110000,value:330,cost:0,unlock:1,xp:105,rarity:"Seasonal",season:"autumn",seasonal:true},
+ iceberry:{name:"Iceberry Bush",product:"Iceberry",grow:125000,value:420,cost:0,unlock:1,xp:125,rarity:"Seasonal",season:"winter",seasonal:true}
 };
 
 const MUTATIONS=[
  {name:"Golden",multiplier:3,chance:18,rank:2,color:"#e6bd4b",rarity:"RARE"},
- {name:"Frozen",multiplier:5,chance:12,rank:3,color:"#80d9f3",rarity:"RARE"},
- {name:"Diamond",multiplier:8,chance:8,rank:4,color:"#9be9ff",rarity:"VERY RARE"},
- {name:"Rainbow",multiplier:15,chance:5,rank:5,color:"#d98acb",rarity:"EPIC"},
- {name:"Cosmic",multiplier:30,chance:2,rank:6,color:"#a77bed",rarity:"MYTHIC"},
- {name:"Electric",multiplier:45,chance:.8,rank:7,color:"#65caff",rarity:"ULTRA RARE"}
+ {name:"Frozen",multiplier:5,chance:14,rank:3,color:"#80d9f3",rarity:"RARE"},
+ {name:"Diamond",multiplier:8,chance:10,rank:4,color:"#9be9ff",rarity:"VERY RARE"},
+ {name:"Rainbow",multiplier:15,chance:7,rank:5,color:"#d98acb",rarity:"EPIC"},
+ {name:"Cosmic",multiplier:30,chance:4,rank:6,color:"#a77bed",rarity:"MYTHIC"},
+ {name:"Electric",multiplier:45,chance:2.5,rank:7,color:"#65caff",rarity:"ULTRA RARE"},
+ {name:"Magma",multiplier:60,chance:1.8,rank:8,color:"#ff762e",rarity:"ULTRA RARE"},
+ {name:"Toxic",multiplier:75,chance:1.4,rank:9,color:"#9bdf43",rarity:"ULTRA RARE"},
+ {name:"Plasma",multiplier:100,chance:.9,rank:10,color:"#ed85dd",rarity:"LEGENDARY"},
+ {name:"Ancient",multiplier:150,chance:.55,rank:11,color:"#d7b76d",rarity:"MYTHIC"},
+ {name:"Glitched",multiplier:250,chance:.25,rank:12,color:"#a58bff",rarity:"SECRET"}
+];
+
+const SEASONS=[
+ {id:"spring",name:"Lente",description:"Een nieuw begin voor je kweektuin.",color:"#8bc77c"},
+ {id:"summer",name:"Zomer",description:"De zon laat je gewassen sneller groeien.",color:"#e6bd55"},
+ {id:"autumn",name:"Herfst",description:"De tijd van bijzondere oogsten.",color:"#c98245"},
+ {id:"winter",name:"Winter",description:"Ontdek bijzondere wintergewassen.",color:"#83c9e8"}
+];
+const WEATHER=[
+ {id:"sun",name:"Zonnig",description:"Gewassen groeien 20% sneller.",growth:1.2,luck:0},
+ {id:"rain",name:"Regen",description:"5% extra mutatiekans.",growth:1,luck:5},
+ {id:"storm",name:"Onweer",description:"12% extra mutatiekans.",growth:1,luck:12},
+ {id:"cloud",name:"Bewolkt",description:"Een normale groeidag.",growth:1,luck:0}
 ];
 
 const DEFAULT_STATE={
  money:100,level:1,xp:0,totalHarvested:0,totalRevenue:0,
  gems:0,totalGems:0,totalMutations:0,
- seeds:{apple:3,banana:3,pepper:0,strawberry:0,watermelon:0,christmas:0,candy:0,pumpkin:0,moonflower:0,crystal:0,dragon:0},
+ seeds:{apple:3,banana:3,pepper:0,strawberry:0,watermelon:0,christmas:0,candy:0,pumpkin:0,moonflower:0,crystal:0,dragon:0,blossom:0,sunfruit:0,harvestpumpkin:0,iceberry:0},
  plots:Array.from({length:6},()=>null),
  harvests:[],
  upgrades:{growth:0,luck:0,gemLuck:0,harvest:0,plots:0,xp:0,discount:0},
  boosts:{growth:0,harvest:0,luck:0,gems:0,xp:0},
  discoveredMutations:[],
  claimedChallenges:[],
- challengeProgress:{},
- language:"nl",
+ seasonStartedAt:now(),
+ dailySeedsClaimed:"",
+ dailyTaskDate:"",
+ dailyTaskProgress:{},
+ dailyTaskClaims:[],
  lastSeen:now()
 };
 
-let state=structuredClone(DEFAULT_STATE);
-let offlineHours=0;
-let lastMutationPopup=0;
-let toastTimer;
-
-const translations={
- nl:{
-  planted:"geplant. De plant groeit vanzelf.",
-  notEnough:"Niet genoeg munten.",noSeeds:"Je hebt geen zaadjes meer.",
-  locked:"Ontgrendelt op level",buy:"Koop",owned:"Op voorraad",
-  growing:"GROEIT...",harvest:"OOGSTEN",ready:"Klaar om te oogsten",
-  emptyPlot:"Leeg plantvak",chooseSeed:"Kies een zaadje",
-  mutationFound:"Je hebt een nieuwe mutatie ontdekt!",
-  mutationAgain:"Opnieuw een mutatie ontdekt:",
-  upgradeBought:"Upgrade gekocht!",noGems:"Niet genoeg Gems.",
-  saveDone:"Je voortgang is opgeslagen.",
-  resetConfirm:"Weet je zeker dat je opnieuw wilt beginnen?",
-  levelUp:"LEVEL OMHOOG!",newSeed:"Nieuw zaad ontgrendeld:",
-  boostOn:"Boost geactiveerd!",boostAlready:"Deze boost is al actief.",
-  noGemsBoost:"Niet genoeg Gems voor deze boost.",
-  close:"SLUITEN",awesome:"GEWELDIG!",
-  welcome:"Je gewassen zijn verder gegroeid terwijl je weg was.",
-  normal:"Normaal"
- },
- en:{
-  planted:"planted. It will grow automatically.",
-  notEnough:"Not enough coins.",noSeeds:"You have no seeds left.",
-  locked:"Unlocks at level",buy:"Buy",owned:"In stock",
-  growing:"GROWING...",harvest:"HARVEST",ready:"Ready to harvest",
-  emptyPlot:"Empty plot",chooseSeed:"Choose a seed",
-  mutationFound:"You discovered a new mutation!",
-  mutationAgain:"You discovered another mutation:",
-  upgradeBought:"Upgrade purchased!",noGems:"Not enough Gems.",
-  saveDone:"Your progress has been saved.",
-  resetConfirm:"Are you sure you want to start again?",
-  levelUp:"LEVEL UP!",newSeed:"New seed unlocked:",
-  boostOn:"Boost activated!",boostAlready:"This boost is already active.",
-  noGemsBoost:"Not enough Gems for this boost.",
-  close:"CLOSE",awesome:"AWESOME!",
-  welcome:"Your crops continued growing while you were away.",
-  normal:"Normal"
- }
+const UPGRADE_CONFIG={
+ growth:{name:"Snellere groei",desc:"Gewassen groeien 10% sneller per level.",currency:"coins",base:35,step:30,max:10},
+ luck:{name:"Mutatiegeluk",desc:"Verhoogt de kans op bijzondere mutaties.",currency:"gems",base:12,step:12,max:10},
+ gemLuck:{name:"Gemgeluk",desc:"Meer kans op Gems bij het oogsten.",currency:"gems",base:15,step:15,max:10},
+ harvest:{name:"Grotere oogst",desc:"Verhoogt de waarde van iedere oogst met 10%.",currency:"coins",base:60,step:55,max:10},
+ plots:{name:"Extra plantvak",desc:"Voeg een extra plek toe aan je tuin.",currency:"coins",base:100,step:90,max:20},
+ xp:{name:"XP Booster",desc:"Verdien extra XP bij iedere oogst.",currency:"gems",base:20,step:20,max:10},
+ discount:{name:"Zaadkorting",desc:"Zaadjes worden 5% goedkoper per level.",currency:"coins",base:80,step:70,max:10}
 };
+const BOOST_CONFIG={
+ growth:{name:"Turbo groei",desc:"Gewassen groeien 2× zo snel gedurende 5 minuten.",cost:25,duration:300000},
+ harvest:{name:"Dubbele oogst",desc:"Verdien 2× zoveel per oogst gedurende 5 minuten.",cost:30,duration:300000},
+ luck:{name:"Mutatie boost",desc:"Meer kans op mutaties gedurende 5 minuten.",cost:35,duration:300000},
+ gems:{name:"Gem boost",desc:"Verdien 3× zoveel Gems gedurende 5 minuten.",cost:40,duration:300000},
+ xp:{name:"XP boost",desc:"Verdien 2× zoveel XP gedurende 5 minuten.",cost:35,duration:300000}
+};
+const CHALLENGES=[
+ {id:"harvest10",name:"Beginnende kweker",desc:"Oogst 10 gewassen.",goal:10,reward:15,progress:()=>state.totalHarvested},
+ {id:"mutation3",name:"Mutatiejager",desc:"Ontdek 3 verschillende mutaties.",goal:3,reward:25,progress:()=>state.discoveredMutations.length},
+ {id:"level10",name:"Opkomende boer",desc:"Bereik level 10.",goal:10,reward:50,progress:()=>state.level}
+];
+const DAILY_TASKS=[
+ {id:"harvest",name:"Productieve dag",desc:"Oogst 3 gewassen.",goal:3,coins:150,xp:35,gems:3},
+ {id:"seasonal",name:"Seizoenskweker",desc:"Oogst 2 seizoensgewassen.",goal:2,coins:250,xp:55,gems:5},
+ {id:"mutations",name:"Mutatiejager",desc:"Ontdek 1 mutatie.",goal:1,coins:200,xp:65,gems:5}
+];
+let offlineHours=0;
 
-function t(key){return translations[state.language]?.[key]||translations.nl[key]||key}
+function money(n){return "€"+Math.floor(n).toLocaleString("nl-NL")}
 function notify(text){
- const el=$("toast");
- el.textContent=text;
- el.classList.add("show");
- clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>el.classList.remove("show"),2600);
+ const el=$("toast");el.textContent=text;el.classList.add("show");
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2600);
 }
-function message(id,text){if($(id))$(id).textContent=text}
-
-function save(silent=false){
- try{
-  state.lastSeen=now();
-  localStorage.setItem(SAVE_KEY,JSON.stringify(state));
-  if(!silent)message("saveMessage",t("saveDone"));
-  $("saveStatus").textContent=state.language==="nl"?"Automatisch opslaan staat aan.":"Automatic saving is enabled.";
- }catch(e){notify("Opslaan mislukt. Controleer je browseropslag.")}
+function msg(id,text){if($(id))$(id).textContent=text}
+function localDateKey(){
+ const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
 }
-
-function load(){
- try{
-  const old=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");
-  if(!old)return;
-  Object.assign(state,old);
-  state.seeds={...DEFAULT_STATE.seeds,...old.seeds};
-  state.upgrades={...DEFAULT_STATE.upgrades,...old.upgrades};
-  state.boosts={...DEFAULT_STATE.boosts,...old.boosts};
-  state.challengeProgress={...DEFAULT_STATE.challengeProgress,...old.challengeProgress};
-  state.claimedChallenges=old.claimedChallenges||[];
-  state.plots=Array.isArray(old.plots)?old.plots:DEFAULT_STATE.plots;
-  state.harvests=old.harvests||[];
-  state.discoveredMutations=old.discoveredMutations||[];
-  const away=Math.max(0,now()-(old.lastSeen||now()));
-  offlineHours=Math.min(8,away/3600000);
-  state.lastSeen=now();
- }catch(e){console.warn("Save could not be loaded",e)}
+function seasonData(){
+ const elapsed=Math.max(0,now()-state.seasonStartedAt);
+ const days=Math.floor(elapsed/86400000);
+ return {season:SEASONS[Math.floor(days/14)%4],day:days%14+1,remaining:13-days%14};
 }
-
+function dailyWeather(){
+ const date=localDateKey();let hash=0;
+ for(let i=0;i<date.length;i++)hash=(hash*31+date.charCodeAt(i))>>>0;
+ return WEATHER[hash%WEATHER.length];
+}
+function dailySeedTypes(){
+ const current=seasonData().season.id;
+ const all=Object.keys(CROPS).filter(k=>!CROPS[k].seasonal||CROPS[k].season===current);
+ const date=localDateKey();let hash=0;
+ for(let i=0;i<date.length;i++)hash=(hash*31+date.charCodeAt(i))>>>0;
+ const result=[];
+ for(let i=0;i<3;i++){
+  const type=all[(hash+i*7)%all.length];
+  if(!result.includes(type))result.push(type);
+ }
+ return result;
+}
+function prepareDailyData(){
+ const today=localDateKey();
+ if(state.dailyTaskDate!==today){
+  state.dailyTaskDate=today;
+  state.dailyTaskProgress={harvest:0,seasonal:0,mutations:0};
+  state.dailyTaskClaims=[];
+ }
+}
 function activeBoost(type){return Math.max(0,(state.boosts[type]||0)-now())}
-function boostMultiplier(type){
- if(activeBoost(type)<=0)return 1;
- return type==="gems"?3:2;
+function boostMultiplier(type){return activeBoost(type)>0?(type==="gems"?3:2):1}
+function xpNeeded(){return 100+Math.max(0,state.level-1)*8}
+function addXP(amount){
+ state.xp+=amount;
+ let needed=xpNeeded();
+ while(state.xp>=needed){
+  state.xp-=needed;state.level++;
+  notify("LEVEL OMHOOG! Level "+state.level);
+  Object.entries(CROPS).filter(([k,c])=>c.unlock===state.level).forEach(([k,c])=>notify("Nieuw zaad ontgrendeld: "+c.product));
+  needed=xpNeeded();
+ }
+}
+function cropPrice(type){
+ const crop=CROPS[type];
+ return Math.max(1,Math.floor(crop.cost*(1-state.upgrades.discount*.05)));
 }
 function growth(plot){
  if(!plot)return 0;
- const crop=CROPS[plot.type];
- if(!crop)return 0;
- const base=plot.growMs||crop.grow;
- const speed=Math.max(.35,1-state.upgrades.growth*.08);
- return Math.min(1,Math.max(0,(now()-plot.plantedAt)/(base*speed/boostMultiplier("growth"))));
+ const crop=CROPS[plot.type];if(!crop)return 0;
+ const speed=Math.max(.35,1-state.upgrades.growth*.1);
+ return Math.min(1,Math.max(0,(now()-plot.plantedAt)/(plot.growMs*speed/(boostMultiplier("growth")*dailyWeather().growth))));
 }
-
-function xpNeeded(){return 100}
-function addXP(amount){
- const oldLevel=state.level;
- state.xp+=amount;
- state.level=Math.floor(state.xp/xpNeeded())+1;
- if(state.level>oldLevel){
-  for(let level=oldLevel+1;level<=state.level;level++){
-   notify(t("levelUp")+" "+level+"!");
-   const unlocked=Object.entries(CROPS).filter(([key,c])=>c.unlock===level);
-   unlocked.forEach(([key,c])=>notify(t("newSeed")+" "+c.product));
-  }
- }
-}
-
 function rollMutation(){
- let luck=state.upgrades.luck*1.5;
- if(activeBoost("luck"))luck+=12;
- const bonus=Math.min(2,luck);
- const total=MUTATIONS.reduce((s,m)=>s+m.chance,0);
+ const luck=state.upgrades.luck*1.5+(activeBoost("luck")?12:0)+dailyWeather().luck;
+ const bonus=Math.min(15,luck);
  let roll=Math.random()*100;
- for(const mutation of MUTATIONS){
-  const chance=mutation.chance+bonus*(mutation.rank/7);
-  roll-=chance;
-  if(roll<0)return mutation;
+ for(const m of MUTATIONS){
+  roll-=m.chance+bonus*(m.rank/12);
+  if(roll<0)return m;
  }
  return null;
 }
-
 function mutationStyle(name){
  const styles={
   Golden:"radial-gradient(circle,#fff2a1,#d59a28 55%,#65400d)",
@@ -474,70 +494,169 @@ function mutationStyle(name){
   Diamond:"radial-gradient(circle,#fff,#91e8ff 55%,#286caa)",
   Rainbow:"linear-gradient(120deg,#e36a9c,#9c76e8,#54c9a1,#e8c85b)",
   Cosmic:"radial-gradient(circle,#b98aff,#50348e 55%,#11162d)",
-  Electric:"radial-gradient(circle,#e5ffff,#4d70dc 55%,#191c53)"
+  Electric:"radial-gradient(circle,#e5ffff,#4d70dc 55%,#191c53)",
+  Magma:"radial-gradient(circle,#ffe1a0,#ff6a25 55%,#7c160d)",
+  Toxic:"radial-gradient(circle,#e6ff9a,#76c52c 55%,#1d4c22)",
+  Plasma:"radial-gradient(circle,#fff,#ed85dd 45%,#57338d)",
+  Ancient:"radial-gradient(circle,#fff0b0,#bd9144 55%,#563b1e)",
+  Glitched:"linear-gradient(120deg,#5ff4ed,#a58bff,#ff63cb)"
  };
  return styles[name]||styles.Cosmic;
 }
-
-function showMutation(mutation,crop){
- if(now()-lastMutationPopup<1000)return;
- lastMutationPopup=now();
- const panel=$("mutationPanel");
- panel.style.background=mutationStyle(mutation.name);
- panel.style.borderColor=mutation.color;
- $("mutationTitle").textContent=mutation.name.toUpperCase()+" "+crop.product.toUpperCase()+"!";
- $("mutationRarity").textContent=mutation.rarity+" MUTATION";
- $("mutationText").textContent=t("mutationFound");
- $("mutationReward").textContent="+"+(crop.xp*2)+" XP  ·  ×"+mutation.multiplier+" VALUE";
- $("mutationArt").style.background=mutationStyle(mutation.name);
- $("mutationArt").style.boxShadow="0 0 35px "+mutation.color;
- $("mutationOkay").textContent=t("awesome");
+function showMutation(m,crop){
+ if(now()-lastPopup<900)return;
+ lastPopup=now();
+ $("mutationPanel").style.background=mutationStyle(m.name);
+ $("mutationPanel").style.borderColor=m.color;
+ $("mutationArt").style.background=mutationStyle(m.name);
+ $("mutationTitle").textContent=m.name.toUpperCase()+" "+crop.product.toUpperCase()+"!";
+ $("mutationRarity").textContent=m.rarity+" MUTATION";
+ $("mutationText").textContent="Je hebt een bijzondere mutatie ontdekt!";
+ $("mutationReward").textContent="+"+(crop.xp*2)+" XP · ×"+m.multiplier+" waarde";
  $("mutationPop").classList.add("show");
 }
 function closeMutation(){$("mutationPop").classList.remove("show")}
-
-function buySeed(type){
- const crop=CROPS[type];
- if(!crop)return;
- if(state.level<crop.unlock){notify(t("locked")+" "+crop.unlock);return}
- const price=Math.max(1,Math.floor(crop.cost*(1-state.upgrades.discount*.05)));
- if(state.money<price){notify(t("notEnough"));return}
- state.money-=price;
- state.seeds[type]++;
- update();save(true);
- message("gardenMessage",crop.product+" "+(state.language==="nl"?"gekocht.":"purchased."));
+function save(silent=false){
+ try{
+  state.lastSeen=now();
+  localStorage.setItem(SAVE_KEY,JSON.stringify(state));
+  if(!silent)msg("saveMessage","Je voortgang is opgeslagen.");
+  msg("saveStatus","Automatisch opslaan staat aan.");
+ }catch(e){notify("Opslaan mislukt. Controleer je browseropslag.")}
 }
-
+function load(){
+ try{
+  let old=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");
+  if(!old)old=JSON.parse(localStorage.getItem("groceryGrow_v5")||"null");
+  state=structuredClone(DEFAULT_STATE);
+  if(old){
+   Object.assign(state,old);
+   state.seeds={...DEFAULT_STATE.seeds,...old.seeds};
+   state.upgrades={...DEFAULT_STATE.upgrades,...old.upgrades};
+   state.boosts={...DEFAULT_STATE.boosts,...old.boosts};
+   state.plots=Array.isArray(old.plots)?old.plots:DEFAULT_STATE.plots;
+   state.harvests=old.harvests||[];
+   state.discoveredMutations=old.discoveredMutations||[];
+   state.claimedChallenges=old.claimedChallenges||[];
+   state.dailyTaskProgress=old.dailyTaskProgress||{};
+   state.dailyTaskClaims=old.dailyTaskClaims||[];
+   state.seasonStartedAt=old.seasonStartedAt||now();
+  }
+  offlineHours=Math.min(8,Math.max(0,(now()-(old?.lastSeen||now()))/3600000));
+ }catch(e){state=structuredClone(DEFAULT_STATE)}
+ prepareDailyData();
+}
 function plant(i,type){
  if(state.plots[i])return;
  const crop=CROPS[type];
- if(!crop)return;
- if(state.seeds[type]<=0){notify(t("noSeeds"));return}
- if(state.level<crop.unlock){notify(t("locked")+" "+crop.unlock);return}
+ if(!crop||state.seeds[type]<=0)return;
+ if(state.level<crop.unlock){notify("Ontgrendelt op level "+crop.unlock);return}
  state.seeds[type]--;
- state.plots[i]={
-  type,
-  plantedAt:now(),
-  growMs:crop.grow,
-  mutation:null,
-  mutationChecked:false
- };
- message("gardenMessage",crop.product+" "+t("planted"));
+ state.plots[i]={type,plantedAt:now(),growMs:crop.grow,mutation:null,mutationChecked:false};
+ msg("gardenMessage",crop.product+" geplant. De plant groeit vanzelf.");
  update();save(true);
 }
+function buySeed(type){
+ const crop=CROPS[type];if(!crop)return;
+ if(state.level<crop.unlock){notify("Ontgrendelt op level "+crop.unlock);return}
+ const price=cropPrice(type);
+ if(state.money<price){notify("Niet genoeg munten.");return}
+ state.money-=price;state.seeds[type]=(state.seeds[type]||0)+1;
+ update();save(true);notify(crop.product+" gekocht!");
+}
+function claimDailySeeds(){
+ const today=localDateKey();
+ if(state.dailySeedsClaimed===today){notify("Je hebt de dagelijkse zaden al geclaimd.");return}
+ dailySeedTypes().forEach(type=>state.seeds[type]=(state.seeds[type]||0)+2);
+ state.dailySeedsClaimed=today;
+ notify("Dagelijkse zaden ontvangen!");
+ update();save(true);
+}
+function addDailyProgress(key,amount=1){
+ prepareDailyData();
+ state.dailyTaskProgress[key]=(state.dailyTaskProgress[key]||0)+amount;
+}
+function claimDailyTask(id){
+ const task=DAILY_TASKS.find(t=>t.id===id);
+ if(!task||state.dailyTaskClaims.includes(id))return;
+ if((state.dailyTaskProgress[id]||0)<task.goal)return;
+ state.dailyTaskClaims.push(id);
+ state.money+=task.coins;state.gems+=task.gems;state.totalGems+=task.gems;
+ addXP(task.xp);notify("Dagelijkse beloning ontvangen!");
+ update();save(true);
+}
+function gemChance(mutation){
+ const chances={Normal:12,Golden:20,Frozen:23,Diamond:35,Rainbow:48,Cosmic:65,Electric:75,Magma:78,Toxic:80,Plasma:85,Ancient:90,Glitched:95};
+ return Math.min(98,(chances[mutation]||12)+state.upgrades.gemLuck*3);
+}
+function awardGems(plot){
+ const mutation=plot.mutation?.name||"Normal";
+ if(Math.random()*100>=gemChance(mutation))return 0;
+ let amount=1+Math.floor(Math.random()*2);
+ if(mutation==="Diamond")amount+=1;
+ if(mutation==="Rainbow")amount+=2;
+ if(mutation==="Cosmic"||mutation==="Electric")amount+=3;
+ if(["Magma","Toxic","Plasma"].includes(mutation))amount+=4;
+ if(mutation==="Ancient")amount+=6;
+ if(mutation==="Glitched")amount+=10;
+ amount*=boostMultiplier("gems");
+ state.gems+=amount;state.totalGems+=amount;
+ notify("+"+amount+" Gems");return amount;
+}
+function trimHarvests(){
+ while(state.harvests.length>12){
+  const index=state.harvests.findIndex(h=>h.rank<=2);
+  if(index<0)break;
+  state.harvests.splice(index,1);
+ }
+}
+function harvest(i){
+ const plot=state.plots[i];if(!plot||growth(plot)<1)return;
+ const crop=CROPS[plot.type],mutation=plot.mutation;
+ const value=Math.floor(crop.value*(mutation?mutation.multiplier:1)*(1+state.upgrades.harvest*.1)*boostMultiplier("harvest"));
+ const xp=Math.floor((crop.xp+state.upgrades.xp*4)*(mutation?1.5:1)*boostMultiplier("xp"));
+ state.money+=value;state.totalRevenue+=value;state.totalHarvested++;
+ addDailyProgress("harvest");
+ if(crop.seasonal)addDailyProgress("seasonal");
+ if(mutation)addDailyProgress("mutations");
+ state.totalMutations+=mutation?1:0;
+ state.harvests.unshift({type:plot.type,mutation:mutation?.name||"Normal",value,rank:mutation?.rank||1,xp,at:now()});
+ trimHarvests();awardGems(plot);addXP(xp);
+ state.plots[i]=null;
+ msg("gardenMessage","Geoogst: "+(mutation?mutation.name+" ":"")+crop.product+" · "+money(value)+" · +"+xp+" XP");
+ update();save(true);
+}
+function sellHarvest(index){
+ const h=state.harvests[index];if(!h)return;
+ state.money+=h.value;state.totalRevenue+=h.value;
+ state.harvests.splice(index,1);
+ notify("Verkocht voor "+money(h.value));
+ update();save(true);
+}
+function sellAllNormal(){
+ let total=0;
+ state.harvests=state.harvests.filter(h=>{
+  if(h.rank<=2){total+=h.value;return false}
+  return true;
+ });
+ if(!total){notify("Geen gewone oogsten om te verkopen.");return}
+ state.money+=total;state.totalRevenue+=total;
+ notify("Gewone oogsten verkocht: "+money(total));
+ update();save(true);
+}
+</script>
 
 function renderPlots(){
- const grid=$("plotGrid");
- grid.innerHTML="";
+ const grid=$("plotGrid");grid.innerHTML="";
  state.plots.forEach((plot,i)=>{
   const el=document.createElement("div");
   el.className="plot"+(!plot?" empty":"");
   if(!plot){
-   el.innerHTML='<div class="soil"></div><b>'+t("emptyPlot")+'</b><small>'+t("chooseSeed")+'</small><div class="seed-choices"></div>';
+   el.innerHTML='<div class="soil"></div><b>Leeg plantvak</b><small>Kies een zaadje</small><div class="seed-choices"></div>';
    const choices=el.querySelector(".seed-choices");
    Object.keys(CROPS).forEach(type=>{
     const crop=CROPS[type];
-    if(crop.rare||state.level<crop.unlock||state.seeds[type]<=0)return;
+    if(state.level<crop.unlock||state.seeds[type]<=0)return;
     const b=document.createElement("button");
     b.textContent=crop.product+" ("+state.seeds[type]+")";
     b.addEventListener("click",()=>plant(i,type));
@@ -545,24 +664,22 @@ function renderPlots(){
    });
    if(!choices.children.length){
     const small=document.createElement("small");
-    small.textContent=state.language==="nl"?"Koop zaadjes in de zaadwinkel":"Buy seeds in the seed shop";
+    small.textContent="Koop zaden in de zaadwinkel";
     el.appendChild(small);
    }
   }else{
    const crop=CROPS[plot.type];
    if(!crop){state.plots[i]=null;return}
-   const pct=growth(plot);
-   const ready=pct>=1;
-   const reduction=Math.max(.35,1-state.upgrades.growth*.08);
-   const remaining=Math.max(0,Math.ceil(plot.growMs*reduction/boostMultiplier("growth")*(1-pct)/1000));
-   if(plot.type==="christmas")el.classList.add("christmas");
+   const pct=growth(plot),ready=pct>=1;
+   const remaining=Math.ceil(plot.growMs*Math.max(.35,1-state.upgrades.growth*.1)/(boostMultiplier("growth")*dailyWeather().growth)*(1-pct)/1000);
    if(plot.mutation)el.classList.add(plot.mutation.name.toLowerCase());
+   if(crop.seasonal)el.classList.add("seasonal");
    el.innerHTML='<div class="plant-shape"></div><div class="soil"></div><b>'+crop.product+'</b><small>'+
-    (ready?t("ready"):(state.language==="nl"?"Groeit: ":"Growing: ")+Math.floor(pct*100)+"% · "+remaining+" sec")+
+    (ready?"Klaar om te oogsten":"Groeit: "+Math.floor(pct*100)+"% · "+remaining+" sec")+
     '</small><div class="progress" style="width:90%"><div style="width:'+(pct*100)+'%"></div></div>';
    if(plot.mutation)el.innerHTML+='<span class="mutation-tag">'+plot.mutation.name+'</span>';
    const b=document.createElement("button");
-   b.textContent=ready?t("harvest"):t("growing");
+   b.textContent=ready?"OOGSTEN":"GROEIT...";
    b.disabled=!ready;
    if(ready)b.addEventListener("click",()=>harvest(i));
    el.appendChild(b);
@@ -571,166 +688,61 @@ function renderPlots(){
  });
 }
 
-function mutationChanceDisplay(){
- const luck=state.upgrades.luck*1.5+(activeBoost("luck")?12:0);
- return MUTATIONS.map(m=>{
-  const chance=(m.chance+Math.min(2,luck)*(m.rank/7)).toFixed(1);
-  return {...m,displayChance:chance};
- });
-}
-
 function renderMutations(){
- const box=$("mutationList");
- box.innerHTML="";
- mutationChanceDisplay().forEach(m=>{
-  const row=document.createElement("div");
-  row.className="item-row";
-  const info=document.createElement("div");
-  info.className="item-info";
-  const art=document.createElement("div");
-  art.className="mutation-art";
-  art.style.background=mutationStyle(m.name);
-  art.style.boxShadow="0 0 10px "+m.color;
+ const box=$("mutationList");box.innerHTML="";
+ MUTATIONS.forEach(m=>{
+  const row=document.createElement("div");row.className="item-row";
+  const info=document.createElement("div");info.className="item-info";
+  const art=document.createElement("div");art.className="mutation-art";
+  art.style.cssText="width:30px;height:30px;border-radius:9px;background:"+mutationStyle(m.name)+";box-shadow:0 0 9px "+m.color;
   const details=document.createElement("div");
   const b=document.createElement("b");b.textContent=m.name;
   const small=document.createElement("small");
-  small.textContent="Waarde ×"+m.multiplier+" · "+m.displayChance+"% kans";
+  const chance=(m.chance+Math.min(15,state.upgrades.luck*1.5+dailyWeather().luck)*(m.rank/12)).toFixed(2);
+  small.textContent="Waarde ×"+m.multiplier+" · "+chance+"% kans";
   details.append(b,small);info.append(art,details);
-  const tag=document.createElement("span");
-  tag.className="mutation-tag";tag.textContent=m.rarity;
+  const tag=document.createElement("span");tag.className="mutation-tag";
+  tag.textContent=state.discoveredMutations.includes(m.name)?"ONTDEKT":m.rarity;
   row.append(info,tag);box.appendChild(row);
  });
 }
 
-function gemChance(mutation){
- const chances={Normal:12,Golden:20,Frozen:23,Diamond:35,Rainbow:48,Cosmic:65,Electric:85};
- return Math.min(95,chances[mutation]+state.upgrades.gemLuck*3);
-}
-
-function awardGems(plot,element){
- const mutation=plot.mutation?plot.mutation.name:"Normal";
- if(Math.random()*100>=gemChance(mutation))return 0;
- let amount=1+Math.floor(Math.random()*2);
- if(mutation==="Diamond")amount+=1;
- if(mutation==="Rainbow")amount+=2;
- if(mutation==="Cosmic")amount+=3;
- if(mutation==="Electric")amount+=5;
- amount*=boostMultiplier("gems");
- state.gems+=amount;
- state.totalGems+=amount;
- if(element){
-  const gem=document.createElement("div");
-  gem.className="gem-float";
-  gem.style.left=(35+Math.random()*30)+"%";
-  element.appendChild(gem);
-  setTimeout(()=>gem.remove(),1400);
- }
- notify("+"+amount+" Gems");
- return amount;
-}
-
-function harvest(i){
- const plot=state.plots[i];
- if(!plot||growth(plot)<1)return;
- const mutation=plot.mutation;
- const crop=CROPS[plot.type];
- const value=Math.floor(crop.value*(mutation?mutation.multiplier:1)*(1+state.upgrades.harvest*.1)*boostMultiplier("harvest"));
- const xp=Math.floor((crop.xp+state.upgrades.xp*2)*(mutation?1.5:1)*boostMultiplier("xp"));
- state.money+=value;
- state.totalRevenue+=value;
- state.totalHarvested++;
- state.totalMutations+=mutation?1:0;
- state.xp+=0;
- state.harvests.push({
-  type:plot.type,
-  mutation:mutation?mutation.name:"Normal",
-  value,rank:mutation?mutation.rank:1,
-  xp,at:now()
- });
- awardGems(plot,$("plotGrid").children[i]);
- addXP(xp);
- state.plots[i]=null;
- message("gardenMessage",
-  (state.language==="nl"?"Je hebt geoogst: ":"Harvested: ")+
-  (mutation?mutation.name+" ":"")+crop.product+" · "+money(value)+" · +"+xp+" XP"
- );
- update();save(true);
-}
-
 function renderHarvests(){
- const box=$("harvestShelf");
+ const box=$("harvestShelf");box.innerHTML="";
  if(!state.harvests.length){
-  box.innerHTML='<p class="sub">Je hebt nog niets geoogst.</p>';
-  return;
+  box.innerHTML='<p class="sub">Je hebt nog niets geoogst.</p>';return;
  }
- box.innerHTML="";
- [...state.harvests].sort((a,b)=>b.rank-a.rank||b.at-a.at).forEach(h=>{
+ const bar=document.createElement("div");
+ bar.style.cssText="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px";
+ const count=document.createElement("small");
+ count.textContent=state.harvests.length+" bewaarde oogsten";
+ const sell=document.createElement("button");
+ sell.className="daily-claim";sell.textContent="VERKOOP GEWONE";
+ sell.addEventListener("click",sellAllNormal);
+ bar.append(count,sell);box.appendChild(bar);
+
+ state.harvests.forEach((h,index)=>{
+  const crop=CROPS[h.type];if(!crop)return;
   const el=document.createElement("div");
-  el.className="harvest-card"+(h.mutation==="Cosmic"?" cosmic":"")+(h.mutation==="Frozen"?" frozen":"");
-  const name=h.mutation==="Normal"?"":h.mutation+" ";
-  el.innerHTML="<div><b>"+name+CROPS[h.type].product+"</b><div class='sub'>"+h.mutation+" · +"+(h.xp||0)+" XP</div></div><strong>"+money(h.value)+"</strong>";
-  box.appendChild(el);
+  el.className="harvest-card "+h.mutation.toLowerCase();
+  const info=document.createElement("div");
+  const name=document.createElement("b");
+  name.textContent=(h.mutation==="Normal"?"":h.mutation+" ")+crop.product;
+  const sub=document.createElement("div");sub.className="sub";
+  sub.textContent=h.mutation+" · +"+h.xp+" XP";
+  info.append(name,sub);
+  const actions=document.createElement("div");actions.className="harvest-actions";
+  const price=document.createElement("strong");price.textContent=money(h.value);
+  const button=document.createElement("button");button.textContent="VERKOOP";
+  button.addEventListener("click",()=>sellHarvest(index));
+  actions.append(price,button);el.append(info,actions);box.appendChild(el);
  });
-}
-
-const UPGRADE_CONFIG={
- growth:{name:"Snellere groei",desc:"Gewassen groeien 8% sneller per level.",currency:"coins",base:35,step:30,max:10},
- luck:{name:"Mutatiegeluk",desc:"Verhoogt de kans op bijzondere mutaties.",currency:"gems",base:12,step:12,max:10},
- gemLuck:{name:"Gemgeluk",desc:"Meer kans op Gems bij het oogsten.",currency:"gems",base:15,step:15,max:10},
- harvest:{name:"Grotere oogst",desc:"Verhoogt de waarde van iedere oogst met 10%.",currency:"coins",base:60,step:55,max:10},
- plots:{name:"Extra plantvak",desc:"Voeg een extra plek toe aan je tuin.",currency:"coins",base:100,step:90,max:20},
- xp:{name:"XP Booster",desc:"Verdien extra XP bij iedere oogst.",currency:"gems",base:20,step:20,max:10},
- discount:{name:"Zaadkorting",desc:"Zaadjes worden 5% goedkoper per level.",currency:"coins",base:80,step:70,max:10}
-};
-
-function upgradeCost(key){
- const c=UPGRADE_CONFIG[key];
- return c.base+state.upgrades[key]*c.step;
-}
-function buyUpgrade(key){
- const cfg=UPGRADE_CONFIG[key];
- if(!cfg)return;
- const level=state.upgrades[key];
- if(level>=cfg.max){notify("Maximum level bereikt.");return}
- const cost=upgradeCost(key);
- if(cfg.currency==="coins"){
-  if(state.money<cost){notify(t("notEnough"));return}
-  state.money-=cost;
- }else{
-  if(state.gems<cost){notify(t("noGems"));return}
-  state.gems-=cost;
- }
- state.upgrades[key]++;
- if(key==="plots")state.plots.push(null);
- notify(t("upgradeBought"));
- update();save(true);
-}
-
-const BOOST_CONFIG={
- growth:{name:"Turbo groei",desc:"Alle gewassen groeien 2× zo snel gedurende 5 minuten.",cost:25,duration:300000},
- harvest:{name:"Dubbele oogst",desc:"Je verdient 2× zoveel per oogst gedurende 5 minuten.",cost:30,duration:300000},
- luck:{name:"Mutatie boost",desc:"Veel meer kans op mutaties gedurende 5 minuten.",cost:35,duration:300000},
- gems:{name:"Gem boost",desc:"Verdien 3× zoveel Gems gedurende 5 minuten.",cost:40,duration:300000},
- xp:{name:"XP boost",desc:"Verdien 2× zoveel XP gedurende 5 minuten.",cost:35,duration:300000}
-};
-
-function activateBoost(type){
- const cfg=BOOST_CONFIG[type];
- if(activeBoost(type)>0){notify(t("boostAlready"));return}
- if(state.gems<cfg.cost){notify(t("noGemsBoost"));return}
- state.gems-=cfg.cost;
- state.boosts[type]=now()+cfg.duration;
- notify(t("boostOn"));
- update();save(true);
 }
 
 function renderShop(){
- const box=$("seedShop");
- box.innerHTML="";
- Object.keys(CROPS).filter(k=>!CROPS[k].rare).forEach(type=>{
-  const crop=CROPS[type];
-  const locked=state.level<crop.unlock;
-  const price=Math.max(1,Math.floor(crop.cost*(1-state.upgrades.discount*.05)));
+ const box=$("seedShop");box.innerHTML="";
+ Object.keys(CROPS).filter(k=>!CROPS[k].rare&&!CROPS[k].seasonal).forEach(type=>{
+  const crop=CROPS[type],locked=state.level<crop.unlock,price=cropPrice(type);
   const row=document.createElement("div");row.className="shop-card";
   const art=document.createElement("div");art.className="item-art";
   const plant=document.createElement("div");plant.className="plant-shape";
@@ -740,12 +752,12 @@ function renderShop(){
   const details=document.createElement("div");
   const title=document.createElement("b");title.textContent=crop.name;
   const desc=document.createElement("p");
-  desc.textContent=locked?t("locked")+" "+crop.unlock:
-   "Groeitijd: "+Math.round(crop.grow/1000)+" sec · "+crop.xp+" XP";
-  const count=document.createElement("small");count.textContent=t("owned")+": "+state.seeds[type];
+  desc.textContent=locked?"Ontgrendelt op level "+crop.unlock:
+   crop.rarity+" · "+Math.round(crop.grow/1000)+" sec · "+crop.xp+" XP";
+  const count=document.createElement("small");count.textContent="Op voorraad: "+state.seeds[type];
   details.append(title,desc,count);info.append(art,details);
   const button=document.createElement("button");
-  button.textContent=locked?t("locked")+" "+crop.unlock:t("buy")+" · "+money(price);
+  button.textContent=locked?"LEVEL "+crop.unlock:"KOOP · "+money(price);
   button.disabled=locked||state.money<price;
   button.addEventListener("click",()=>buySeed(type));
   row.append(info,button);box.appendChild(row);
@@ -753,67 +765,88 @@ function renderShop(){
 }
 
 function renderRareSeeds(){
- const box=$("rareSeedShop");
- box.innerHTML="";
- Object.keys(CROPS).filter(k=>CROPS[k].rare).forEach(type=>{
-  const crop=CROPS[type];
-  const locked=state.level<crop.unlock;
-  const price=Math.max(1,Math.floor(crop.cost*(1-state.upgrades.discount*.05)));
+ const box=$("rareSeedShop");box.innerHTML="";
+ Object.keys(CROPS).filter(k=>CROPS[k].rare||CROPS[k].seasonal).forEach(type=>{
+  const crop=CROPS[type],locked=state.level<crop.unlock;
+  const seasonal=crop.seasonal;
   const row=document.createElement("div");row.className="shop-card";
   const art=document.createElement("div");art.className="item-art";
   art.style.background="linear-gradient(145deg,#e4d7ff,#b6a0df)";
   const plant=document.createElement("div");plant.className="plant-shape";
-  plant.style.filter="hue-rotate("+(Object.keys(CROPS).indexOf(type)*48)+"deg)";
   art.appendChild(plant);
   const info=document.createElement("div");info.className="item-info";
   const details=document.createElement("div");
   const title=document.createElement("b");title.textContent=crop.name;
   const desc=document.createElement("p");
-  desc.textContent=locked?t("locked")+" "+crop.unlock:
-   crop.rarity+" · "+crop.xp+" XP · "+Math.round(crop.grow/1000)+" sec";
-  const count=document.createElement("small");count.textContent=t("owned")+": "+state.seeds[type];
+  desc.textContent=seasonal?"Seizoenszaad · "+crop.xp+" XP":
+   crop.rarity+" · Level "+crop.unlock+" · "+crop.xp+" XP";
+  const count=document.createElement("small");count.textContent="Op voorraad: "+(state.seeds[type]||0);
   details.append(title,desc,count);info.append(art,details);
   const button=document.createElement("button");
-  button.textContent=locked?t("locked")+" "+crop.unlock:t("buy")+" · "+money(price);
-  button.disabled=locked||state.money<price;
-  button.addEventListener("click",()=>buySeed(type));
+  if(seasonal){
+   button.textContent="DAGELIJKS";
+   button.disabled=true;
+  }else{
+   const price=cropPrice(type);
+   button.textContent=locked?"LEVEL "+crop.unlock:"KOOP · "+money(price);
+   button.disabled=locked||state.money<price;
+   button.addEventListener("click",()=>buySeed(type));
+  }
   row.append(info,button);box.appendChild(row);
  });
 }
 
+function upgradeCost(key){
+ const c=UPGRADE_CONFIG[key];return c.base+state.upgrades[key]*c.step;
+}
+function buyUpgrade(key){
+ const cfg=UPGRADE_CONFIG[key];if(!cfg)return;
+ const level=state.upgrades[key];
+ if(level>=cfg.max){notify("Maximum level bereikt.");return}
+ const cost=upgradeCost(key);
+ if(cfg.currency==="coins"){
+  if(state.money<cost){notify("Niet genoeg munten.");return}
+  state.money-=cost;
+ }else{
+  if(state.gems<cost){notify("Niet genoeg Gems.");return}
+  state.gems-=cost;
+ }
+ state.upgrades[key]++;
+ if(key==="plots")state.plots.push(null);
+ notify("Upgrade gekocht!");
+ update();save(true);
+}
 function renderUpgrades(){
  const box=$("upgradeList");box.innerHTML="";
  Object.keys(UPGRADE_CONFIG).forEach(key=>{
-  const cfg=UPGRADE_CONFIG[key];
-  const level=state.upgrades[key];
-  const cost=upgradeCost(key);
+  const cfg=UPGRADE_CONFIG[key],level=state.upgrades[key],cost=upgradeCost(key);
   const el=document.createElement("div");el.className="garden-upgrade";
   const b=document.createElement("b");b.textContent=cfg.name;
   const p=document.createElement("p");p.textContent=cfg.desc;
-  const small=document.createElement("small");
-  small.textContent="Level "+level+" / "+cfg.max;
+  const small=document.createElement("small");small.textContent="Level "+level+" / "+cfg.max;
   const button=document.createElement("button");
-  button.textContent=level>=cfg.max?"MAXIMUM":
-   t("buy")+" · "+money(cfg.currency==="coins"?cost:0).replace("€",cfg.currency==="gems"?"":"€")+
-   (cfg.currency==="gems"?cost+" Gems":"");
+  button.textContent=level>=cfg.max?"MAXIMUM":"KOOP · "+(cfg.currency==="coins"?money(cost):cost+" Gems");
   button.disabled=level>=cfg.max||(cfg.currency==="coins"?state.money<cost:state.gems<cost);
   button.addEventListener("click",()=>buyUpgrade(key));
-  el.append(b,p,small,document.createElement("br"),button);
-  box.appendChild(el);
+  el.append(b,p,small,document.createElement("br"),button);box.appendChild(el);
  });
 }
-
+function activateBoost(type){
+ const cfg=BOOST_CONFIG[type];
+ if(activeBoost(type)>0){notify("Deze boost is al actief.");return}
+ if(state.gems<cfg.cost){notify("Niet genoeg Gems.");return}
+ state.gems-=cfg.cost;state.boosts[type]=now()+cfg.duration;
+ notify("Boost geactiveerd!");update();save(true);
+}
 function renderBoosts(){
  const box=$("boostList");box.innerHTML="";
- const configs=Object.keys(BOOST_CONFIG);
- configs.forEach(key=>{
-  const cfg=BOOST_CONFIG[key];
-  const active=activeBoost(key)>0;
+ Object.keys(BOOST_CONFIG).forEach(key=>{
+  const cfg=BOOST_CONFIG[key],active=activeBoost(key)>0;
   const el=document.createElement("div");el.className="boost-card";
   const b=document.createElement("b");b.textContent=cfg.name;
   const p=document.createElement("p");p.textContent=cfg.desc;
   const button=document.createElement("button");
-  button.textContent=active?"ACTIEF":t("buy")+" · "+cfg.cost+" Gems";
+  button.textContent=active?"ACTIEF":"KOOP · "+cfg.cost+" Gems";
   button.disabled=active||state.gems<cfg.cost;
   button.addEventListener("click",()=>activateBoost(key));
   const timer=document.createElement("div");timer.className="boost-timer";
@@ -821,29 +854,19 @@ function renderBoosts(){
   el.append(b,p,button,timer);box.appendChild(el);
  });
  const activeBox=$("activeBoosts");activeBox.innerHTML="";
- configs.filter(key=>activeBoost(key)>0).forEach(key=>{
+ Object.keys(BOOST_CONFIG).filter(k=>activeBoost(k)>0).forEach(key=>{
   const line=document.createElement("div");line.className="active-boost";
   line.textContent=BOOST_CONFIG[key].name+" · "+Math.ceil(activeBoost(key)/1000)+" sec";
   activeBox.appendChild(line);
  });
 }
 
-const CHALLENGES=[
- {id:"harvest10",name:"Beginnende kweker",desc:"Oogst 10 gewassen.",goal:10,reward:15,progress:()=>state.totalHarvested},
- {id:"mutation3",name:"Mutatiejager",desc:"Ontdek 3 verschillende mutaties.",goal:3,reward:25,progress:()=>state.discoveredMutations.length},
- {id:"level5",name:"Opkomende boer",desc:"Bereik level 5.",goal:5,reward:35,progress:()=>state.level}
-];
-
 function claimChallenge(id){
  const c=CHALLENGES.find(x=>x.id===id);
  if(!c||state.claimedChallenges.includes(id)||c.progress()<c.goal)return;
- state.claimedChallenges.push(id);
- state.gems+=c.reward;
- state.totalGems+=c.reward;
- notify("+"+c.reward+" Gems · "+c.name);
- update();save(true);
+ state.claimedChallenges.push(id);state.gems+=c.reward;state.totalGems+=c.reward;
+ notify("+"+c.reward+" Gems · "+c.name);update();save(true);
 }
-
 function renderChallenges(){
  const box=$("challengeList");box.innerHTML="";
  CHALLENGES.forEach(c=>{
@@ -858,29 +881,71 @@ function renderChallenges(){
   const prog=document.createElement("small");prog.textContent=progress+" / "+c.goal;
   const bar=document.createElement("div");bar.className="progress";
   const fill=document.createElement("div");fill.style.width=(progress/c.goal*100)+"%";bar.appendChild(fill);
-  const button=document.createElement("button");
-  button.textContent=claimed?"GECLAIMD":"CLAIM REWARD";
+  const button=document.createElement("button");button.textContent=claimed?"GECLAIMD":"CLAIM BELONING";
   button.disabled=claimed||progress<c.goal;
   button.addEventListener("click",()=>claimChallenge(c.id));
   el.append(head,desc,prog,bar,button);box.appendChild(el);
  });
 }
-
-function updateLanguage(){
- document.documentElement.lang=state.language;
- $("languageSelect").value=state.language;
- $("mutationClose").title=t("close");
- $("mutationOkay").textContent=t("awesome");
+function renderDaily(){
+ const types=dailySeedTypes(),claimed=state.dailySeedsClaimed===localDateKey();
+ const box=$("dailySeedList");box.innerHTML="";
+ types.forEach(type=>{
+  const crop=CROPS[type],row=document.createElement("div");row.className="daily-seed";
+  const info=document.createElement("div");
+  info.innerHTML="<b>"+crop.product+"</b><br><small>2 gratis zaadjes · "+crop.xp+" XP per oogst</small>";
+  const count=document.createElement("strong");count.textContent=state.seeds[type]||0;
+  row.append(info,count);box.appendChild(row);
+ });
+ $("dailySeedClaim").disabled=claimed;
+ $("dailySeedClaim").textContent=claimed?"AL GECLAIMD":"CLAIM 2 VAN ELK ZAADJE";
+ const tasks=$("dailyTaskList");tasks.innerHTML="";
+ DAILY_TASKS.forEach(task=>{
+  const progress=Math.min(task.goal,state.dailyTaskProgress[task.id]||0);
+  const done=state.dailyTaskClaims.includes(task.id);
+  const el=document.createElement("div");el.className="daily-task";
+  const top=document.createElement("div");top.className="daily-task-top";
+  const title=document.createElement("b");title.textContent=task.name;
+  const amount=document.createElement("small");amount.textContent=progress+" / "+task.goal;
+  top.append(title,amount);
+  const desc=document.createElement("small");desc.textContent=task.desc;
+  const bar=document.createElement("div");bar.className="progress";
+  const fill=document.createElement("div");fill.style.width=(progress/task.goal*100)+"%";bar.appendChild(fill);
+  const reward=document.createElement("div");reward.className="daily-reward";
+  reward.textContent="+"+task.coins+" coins · +"+task.xp+" XP · +"+task.gems+" Gems";
+  const button=document.createElement("button");button.style.marginTop="8px";
+  button.textContent=done?"VOLTOOID":"BELONING CLAIMEN";
+  button.disabled=done||progress<task.goal;
+  button.addEventListener("click",()=>claimDailyTask(task.id));
+  el.append(top,desc,bar,reward,button);tasks.appendChild(el);
+ });
 }
-
+function renderSeason(){
+ const data=seasonData(),weather=dailyWeather(),panel=$("seasonPanel");
+ panel.innerHTML=`
+  <div class="season-header">
+   <div><div class="eyebrow">HUIDIG SEIZOEN</div>
+   <div class="season-title">${data.season.name}</div>
+   <div class="sub">${data.season.description}</div></div>
+   <div class="season-day">DAG ${data.day} / 14</div>
+  </div>
+  <div class="season-track">${SEASONS.map(s=>`
+   <div class="season-step ${s.id===data.season.id?"active":""}">${s.name}</div>`).join("")}
+  </div>
+  <div class="progress"><div style="width:${data.day/14*100}%;background:${data.season.color}"></div></div>
+  <div class="season-info">
+   <div><small>WEER VANDAAG</small><strong>${weather.name}</strong><small>${weather.description}</small></div>
+   <div><small>SEIZOENSWISSEL</small><strong>${data.remaining} dagen</strong><small>Tot het volgende seizoen</small></div>
+  </div>`;
+}
 function update(){
  $("money").textContent=money(state.money);
  $("gems").textContent=state.gems;
  $("gardenGems").textContent=state.gems;
  $("level").textContent=state.level;
- const currentXP=state.xp%100;
- $("xpText").textContent=currentXP+" / 100";
- $("xpBar").style.width=currentXP+"%";
+ const needed=xpNeeded();
+ $("xpText").textContent=state.xp+" / "+needed;
+ $("xpBar").style.width=Math.min(100,state.xp/needed*100)+"%";
  $("seedCount").textContent=Object.keys(CROPS).filter(k=>state.seeds[k]>0).map(k=>CROPS[k].product+" "+state.seeds[k]).join(" · ")||"0";
  $("harvestCount").textContent=state.totalHarvested;
  $("statHarvest").textContent=state.totalHarvested;
@@ -889,53 +954,14 @@ function update(){
  $("statLevel").textContent=state.level;
  $("statPlots").textContent=state.plots.length;
  $("statRevenue").textContent=money(state.totalRevenue);
- renderPlots();
- renderMutations();
- renderHarvests();
- renderShop();
- renderRareSeeds();
- renderUpgrades();
- renderBoosts();
- renderChallenges();
- updateLanguage();
+ renderPlots();renderMutations();renderHarvests();
+ renderShop();renderRareSeeds();renderUpgrades();renderBoosts();
+ renderChallenges();renderDaily();renderSeason();
 }
-
 function showPage(id){
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
 }
-
-document.querySelectorAll(".nav-btn").forEach(b=>{
- b.addEventListener("click",()=>showPage(b.dataset.page));
-});
-
-$("languageSelect").addEventListener("change",e=>{
- state.language=e.target.value;
- update();save(true);
-});
-
-$("mutationClose").addEventListener("click",closeMutation);
-$("mutationOkay").addEventListener("click",closeMutation);
-$("mutationPop").addEventListener("click",e=>{
- if(e.target===$("mutationPop"))closeMutation();
-});
-
-function closeOffline(){
- $("offlinePop").classList.remove("show");
-}
-$("offlineClose").addEventListener("click",closeOffline);
-$("offlineCloseX").addEventListener("click",closeOffline);
-$("offlinePop").addEventListener("click",e=>{
- if(e.target===$("offlinePop"))closeOffline();
-});
-
-$("saveBtn").addEventListener("click",()=>save(false));
-$("resetBtn").addEventListener("click",()=>{
- if(!confirm(t("resetConfirm")))return;
- localStorage.removeItem(SAVE_KEY);
- location.reload();
-});
-
 function checkMatureCrops(){
  let changed=false;
  state.plots.forEach(plot=>{
@@ -943,49 +969,58 @@ function checkMatureCrops(){
   plot.mutationChecked=true;
   plot.mutation=rollMutation();
   if(plot.mutation){
-   const first=!state.discoveredMutations.includes(plot.mutation.name);
-   if(first){
+   if(!state.discoveredMutations.includes(plot.mutation.name)){
     state.discoveredMutations.push(plot.mutation.name);
     showMutation(plot.mutation,CROPS[plot.type]);
-   }else{
-    notify(t("mutationAgain")+" "+plot.mutation.name);
-   }
+    addDailyProgress("mutations");
+    addXP(CROPS[plot.type].xp*2);
+   }else notify("Mutatie ontdekt: "+plot.mutation.name);
   }
   changed=true;
  });
  if(changed)save(true);
 }
-
-function applyOfflineGrowth(){
+function closeOffline(){$("offlinePop").classList.remove("show")}
+function applyOffline(){
  if(offlineHours<=0)return;
  state.plots.forEach(plot=>{
-  if(!plot||growth(plot)<1||plot.mutationChecked)return;
-  plot.mutationChecked=true;
-  plot.mutation=rollMutation();
+  if(!plot||plot.mutationChecked||growth(plot)<1)return;
+  plot.mutationChecked=true;plot.mutation=rollMutation();
   if(plot.mutation&&!state.discoveredMutations.includes(plot.mutation.name)){
    state.discoveredMutations.push(plot.mutation.name);
   }
  });
 }
+document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+$("dailySeedClaim").addEventListener("click",claimDailySeeds);
+$("mutationClose").addEventListener("click",closeMutation);
+$("mutationOkay").addEventListener("click",closeMutation);
+$("mutationPop").addEventListener("click",e=>{if(e.target===$("mutationPop"))closeMutation()});
+$("offlineClose").addEventListener("click",closeOffline);
+$("offlineCloseX").addEventListener("click",closeOffline);
+$("offlinePop").addEventListener("click",e=>{if(e.target===$("offlinePop"))closeOffline()});
+$("saveBtn").addEventListener("click",()=>save(false));
+$("resetBtn").addEventListener("click",()=>{
+ if(!confirm("Weet je zeker dat je opnieuw wilt beginnen?"))return;
+ localStorage.removeItem(SAVE_KEY);
+ localStorage.removeItem("groceryGrow_v5");
+ location.reload();
+});
 
 load();
-applyOfflineGrowth();
+applyOffline();
 update();
 showPage("garden");
-
-if(offlineHours>0.02){
- $("offlineText").textContent=t("welcome")+" ("+Math.floor(offlineHours*60)+" minuten)";
+if(offlineHours>.02){
+ $("offlineText").textContent="Je gewassen zijn verder gegroeid. Je was "+Math.floor(offlineHours*60)+" minuten weg.";
  $("offlinePop").classList.add("show");
 }
-
 setInterval(()=>{
  checkMatureCrops();
  update();
 },1000);
-
 setInterval(()=>save(true),10000);
 window.addEventListener("beforeunload",()=>save(true));
-
 })();
 </script>
 </body>
