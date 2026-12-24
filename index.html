@@ -1,258 +1,191 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="nl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grocery Grow</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Grocery Grow 2.0</title>
 <style>
+:root{--green:#167447;--deep:#104d32;--mint:#dff4df;--cream:#fff8e9;--gold:#ffc84d;--ink:#244333}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#d9f1dc;color:#24432e}
-header{background:#21834d;color:white;padding:16px;text-align:center}
-header h1{margin:0;font-size:30px}
-header p{margin:6px}
-.stats{display:flex;justify-content:space-around;gap:6px;padding:12px;background:#fff}
-.stat{background:#e8f7e9;padding:10px;border-radius:12px;text-align:center;flex:1;font-weight:bold}
-main{max-width:850px;margin:auto;padding:14px}
-h2{margin:8px 0}
-.store{background:#f9fff7;border:4px solid #6ab77c;border-radius:20px;padding:14px;box-shadow:0 7px 0 #8dbd94}
-.sign{background:#25834b;color:white;text-align:center;padding:10px;border-radius:12px;font-size:20px;font-weight:bold}
-.floor{background:repeating-linear-gradient(90deg,#f0dfb8 0 65px,#e7d2a7 65px 68px);padding:16px;border-radius:12px;margin-top:12px;min-height:290px}
-.shelves{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.shelf{background:linear-gradient(#b8e3bf,#75b983);border:3px solid #478d59;border-radius:12px;padding:10px;text-align:center;box-shadow:0 5px 0 #427a4d}
-.shelf .emoji{font-size:35px}
-.shelf b{display:block}
-.shelf small{font-size:12px}
-.customers{display:flex;justify-content:space-around;margin-top:25px;min-height:75px}
-.customer{font-size:43px;animation:bob 1s infinite alternate}
-@keyframes bob{to{transform:translateY(-5px)}}
-.cashier{background:#d89c58;border:3px solid #a56c36;border-radius:12px;padding:12px;text-align:center;margin-top:12px;font-weight:bold}
-.panel{background:white;border-radius:16px;padding:15px;margin-top:15px;box-shadow:0 4px 12px #315b3215}
-.buttons{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-button{border:0;background:#25894e;color:white;font-size:14px;font-weight:bold;padding:13px;border-radius:12px;cursor:pointer;box-shadow:0 4px 0 #17643a}
-button:active{transform:translateY(3px);box-shadow:none}
-button:disabled{opacity:.45}
-.yellow{background:#f3b93f;color:#49340b;box-shadow:0 4px 0 #bd851e}
-.message{background:#e8f7e9;border-radius:10px;padding:12px;margin-top:12px;min-height:42px}
-.progress{height:13px;background:#d9e8d9;border-radius:20px;overflow:hidden}
-.progress div{height:100%;width:0;background:#35a65d;transition:.3s}
-.upgrade{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #eee}
-.upgrade:last-child{border:0}
-.upgrade button{min-width:110px}
-footer{text-align:center;padding:20px;color:#52745a}
+body{margin:0;background:linear-gradient(#c9edcf,#eef8e9);font-family:system-ui,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#0d633d,#2e9b5b);color:white;text-align:center;padding:18px 12px 20px;box-shadow:0 5px 0 #0b5737}
+header .logo{width:min(190px,55vw);height:85px;object-fit:contain;display:block;margin:auto auto 4px;filter:drop-shadow(0 3px 1px #164c31)}
+header h1{font-size:clamp(27px,7vw,42px);margin:0;text-shadow:0 3px #145a39;letter-spacing:1px}
+header p{margin:5px 0 0;font-weight:600;opacity:.95}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;max-width:980px;margin:auto}
+.stat{background:#fff;border:2px solid #cce8ce;border-radius:16px;text-align:center;padding:10px 4px;box-shadow:0 4px 0 #b5d8b8;font-weight:800}
+.stat span{display:block;font-size:clamp(18px,4vw,25px);color:var(--deep)}
+main{max-width:980px;margin:auto;padding:8px 12px 30px}
+.store{background:linear-gradient(#fffef8,#e8f6df);border:5px solid #66b77d;border-radius:25px;padding:12px;box-shadow:0 8px 0 #438b59,0 14px 25px #245d3020}
+.sign{background:linear-gradient(#2b9a5c,#176c43);color:#fff;border-radius:14px;text-align:center;padding:12px;font-size:clamp(18px,5vw,27px);font-weight:950;box-shadow:inset 0 3px #ffffff35,0 5px 0 #105535}
+.storefront{width:100%;height:100px;object-fit:contain;display:block;margin:8px auto 0}
+.floor{position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,#f3e4c4 0 70px,#e8d5ae 70px 74px);border:3px solid #d5bd8d;border-radius:17px;padding:13px;margin-top:12px;min-height:440px}
+.floor:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 20%,#fff8 0,transparent 65%);pointer-events:none}
+.shelves{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;z-index:1}
+.shelf{min-width:0;background:linear-gradient(145deg,#c7f0cc,#79c18b);border:4px solid #438d5c;border-radius:17px;padding:8px 5px;text-align:center;box-shadow:0 7px 0 #36764c, inset 0 3px #ffffff90;transform:perspective(400px) rotateX(2deg)}
+.shelf .emoji{font-size:clamp(25px,7vw,43px);line-height:1.35;min-height:82px;display:grid;place-items:center}
+.shelf b{display:block;font-size:clamp(13px,3.7vw,18px)}
+.shelf small{font-size:12px;display:block;margin-top:4px}
+.shelf .asset{width:100%;height:54px;object-fit:contain;display:block;margin:2px auto}
+.people{position:relative;display:flex;align-items:end;justify-content:space-around;min-height:112px;margin-top:23px;z-index:1}
+.people img{width:31%;height:100px;object-fit:contain;filter:drop-shadow(0 5px 2px #795c3a55);animation:bob 1.5s ease-in-out infinite alternate}
+.people img:nth-child(2){animation-delay:.4s}.people img:nth-child(3){animation-delay:.8s}
+@keyframes bob{to{transform:translateY(-7px)}}
+.player{position:absolute;z-index:3;left:8px;bottom:12px;background:#fff8;border:2px solid #4d9b61;border-radius:12px;padding:5px 9px;font-size:13px;font-weight:800}
+.cashier{position:relative;z-index:1;margin:16px auto 0;width:88%;background:linear-gradient(#efb56f,#c98443);border:4px solid #9a5f30;border-radius:16px;padding:13px;text-align:center;font-weight:950;font-size:20px;box-shadow:0 7px 0 #8b552d}
+.controls{display:grid;grid-template-columns:repeat(3,54px);gap:5px;justify-content:center;margin:14px auto 0;position:relative;z-index:2}
+.controls button{padding:10px 0;font-size:20px;touch-action:manipulation}
+.controls .empty{visibility:hidden}
+.panel{background:white;border:2px solid #d7ecd8;border-radius:18px;padding:15px;margin-top:14px;box-shadow:0 5px 0 #c6dfc8}
+h2{font-size:20px;margin:0 0 12px;color:#175d3c}
+.buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+button{border:0;border-radius:13px;padding:12px 9px;background:linear-gradient(#32a765,#187548);color:white;font-weight:850;font-size:14px;box-shadow:0 4px 0 #105c39;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #105c39}
+button:disabled{opacity:.42;filter:grayscale(.4)}
+.gold{background:linear-gradient(#ffda69,#f0ad2e);color:#553b0b;box-shadow:0 4px 0 #bd8120}
+.message{background:#e8f7e9;border-radius:12px;padding:12px;margin-top:12px;min-height:45px;font-weight:650}
+.progress{height:14px;background:#e1eee0;border-radius:30px;overflow:hidden}
+.progress div{height:100%;background:linear-gradient(90deg,#49c878,#16814c);width:0;transition:.3s}
+.upgrade{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #edf1ed}
+.upgrade:last-child{border:0}.upgrade small{color:#66806b}
+.asset-row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.asset-card{background:#f2faef;border-radius:12px;padding:8px;text-align:center;font-size:13px;font-weight:700}
+.asset-card img{width:100%;height:75px;object-fit:contain}
+.garden-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.plot{background:linear-gradient(#e9f8df,#c9e8bd);border:2px solid #78b77b;border-radius:14px;padding:10px;text-align:center}.plot .crop{font-size:38px;display:block}.plot small{display:block;min-height:34px}.tag{display:inline-block;background:#fff2c9;color:#79520b;border-radius:20px;padding:3px 8px;font-size:11px;font-weight:900;margin:3px}
+.gold-customer{background:linear-gradient(135deg,#fff1ad,#f7bd36);border:2px solid #d99a16;border-radius:14px;padding:12px;color:#66480b;font-weight:800;margin-top:10px}
+footer{text-align:center;padding:20px;color:#52745a;font-size:13px}
+@media(min-width:650px){.floor{min-height:490px;padding:22px}.shelf{padding:14px}.people img{height:130px}.storefront{height:130px}.buttons{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
-
 <header>
-<h1>🥬 GROCERY GROW</h1>
-<p>Build your own supermarket empire!</p>
+<img class="logo" src="assets/logo.png" alt="Grocery Grow" onerror="this.style.display='none'">
+<h1>🥬 GROCERY GROW</h1><p>Build your own supermarket empire!</p>
 </header>
-
 <div class="stats">
-<div class="stat">💰 Geld<br><span id="money">€100</span></div>
-<div class="stat">⭐ Level<br><span id="level">1</span></div>
-<div class="stat">🛍️ Verkocht<br><span id="sold">0</span></div>
+<div class="stat">💰 Geld<span id="money">€100</span></div>
+<div class="stat">⭐ Level<span id="level">1</span></div>
+<div class="stat">🛍️ Verkocht<span id="sold">0</span></div>
 </div>
-
 <main>
 <section class="store">
 <div class="sign">🏪 GROCERY GROW MARKET</div>
-
+<img class="storefront" src="assets/storefront.png" alt="Supermarkt" onerror="this.style.display='none'">
 <div class="floor">
 <div class="shelves">
-<div class="shelf">
-<div class="emoji">🍎🍌🍓</div>
-<b>Fruit</b>
-<small id="fruit">0 op voorraad</small>
+<div class="shelf"><div class="emoji">🍎 🍌 🍓</div><b>Fruit</b><small id="fruit">0 op voorraad</small></div>
+<div class="shelf"><div class="emoji">🥛 🧀 🧈</div><b>Zuivel</b><small id="milk">0 op voorraad</small></div>
+<div class="shelf"><div class="emoji">🍞 🥐 🥖</div><b>Bakery</b><small id="bread">0 op voorraad</small></div>
 </div>
-<div class="shelf">
-<div class="emoji">🥛🧀🧈</div>
-<b>Zuivel</b>
-<small id="milk">0 op voorraad</small>
+<div class="people" id="people">
+<img src="assets/characters.png" alt="Klanten" onerror="this.outerHTML='<span style=&quot;font-size:48px&quot;>🧑🏻</span>'">
+<span style="font-size:52px;filter:drop-shadow(0 5px 2px #795c3a55)">👩🏽</span>
+<span style="font-size:52px;filter:drop-shadow(0 5px 2px #795c3a55)">🧔🏻</span>
 </div>
-<div class="shelf">
-<div class="emoji">🍞🥐🥖</div>
-<b>Bakery</b>
-<small id="bread">0 op voorraad</small>
-</div>
-</div>
-
-<div class="customers" id="customers">
-<div class="customer">🧑🏻</div>
-<div class="customer">👩🏽</div>
-<div class="customer">🧔🏻</div>
-</div>
-
+<div class="player" id="player">🧑 Jij: bij de ingang</div>
 <div class="cashier">🧑‍💼 KASSA 🛒</div>
+<div class="controls" aria-label="Beweeg je personage">
+<span class="empty"></span><button onclick="move('up')" aria-label="Omhoog">⬆️</button><span class="empty"></span>
+<button onclick="move('left')" aria-label="Links">⬅️</button><button onclick="move('down')" aria-label="Omlaag">⬇️</button><button onclick="move('right')" aria-label="Rechts">➡️</button>
+</div>
 </div>
 </section>
-
-<div class="panel">
+<section class="panel">
 <h2>📦 Voorraad inkopen</h2>
 <div class="buttons">
 <button onclick="buy('fruit')">🍎 Fruit kopen (€10)</button>
 <button onclick="buy('milk')">🥛 Zuivel kopen (€15)</button>
 <button onclick="buy('bread')">🍞 Brood kopen (€12)</button>
-<button class="yellow" onclick="sell()">🛒 Klanten helpen!</button>
+<button class="gold" onclick="sell()">🛒 Klanten helpen!</button>
+</div><div class="message" id="message">Welkom terug! Koop voorraad en help je klanten.</div>
+</section>
+<section class="panel" id="gardenPanel">
+<h2>🌱 Jouw Kweektuin</h2>
+<p>Koop zaadjes, plant ze in je tuin en oogst je eigen producten. Soms ontdekken je planten een zeldzame mutation!</p>
+<div class="buttons">
+<button onclick="buySeed()">🌰 Zaadje kopen (€20)</button>
+<button onclick="plantSeed()">🪴 Zaadje planten</button>
+<button onclick="waterPlants()">💧 Water geven</button>
+<button class="gold" onclick="harvest()">🧺 Oogsten</button>
 </div>
-<div class="message" id="message">Welkom! Koop producten om je winkel te beginnen.</div>
+<div class="garden-grid" id="gardenPlots" style="margin-top:12px"></div>
+<div class="message" id="gardenMessage">Je tuin is klaar! Koop je eerste zaadje.</div>
+<p>🌰 Zaadjes: <b id="seeds">0</b> · 🧺 Geoogst: <b id="harvested">0</b></p>
+</section>
+<section class="panel">
+<h2>✨ Mutation-collectie</h2>
+<p>Mutations maken je oogst veel waardevoller. Ontdek ze allemaal!</p>
+<div class="asset-row">
+<div class="asset-card">🍎 <b>Normaal</b><br>1x waarde</div>
+<div class="asset-card">🟡 <b>Golden</b><br>3x waarde</div>
+<div class="asset-card">💎 <b>Diamond</b><br>8x waarde</div>
+<div class="asset-card">🌈 <b>Rainbow</b><br>15x waarde</div>
+<div class="asset-card">🌌 <b>Cosmic</b><br>30x waarde</div>
 </div>
-
-<div class="panel">
-<h2>🚀 Winkel uitbreiden</h2>
-<div class="progress"><div id="progress"></div></div>
-<p id="progressText">Verkoop 10 producten om verder te groeien!</p>
-
-<div class="upgrade">
-<div>🏬 <b>Grotere winkel</b><br><small>Meer klanten per ronde</small></div>
-<button id="upgrade" onclick="expand()">€150</button>
-</div>
-<div class="upgrade">
-<div>📢 <b>Reclame</b><br><small>Extra klanten</small></div>
-<button id="advert" onclick="advertise()">€75</button>
-</div>
-<div class="upgrade">
-<div>👨‍💼 <b>Personeel</b><br><small>Meer klanten bedienen</small></div>
-<button id="staff" onclick="hire()">€200</button>
-</div>
-</div>
-
-<div class="panel">
+<p>Mutations ontdekt: <b id="mutationsFound">0/4</b></p>
+</section>
+<section class="panel">
+<h2>👑 Speciale klanten</h2>
+<div class="gold-customer">✨ GOLDEN CUSTOMER ✨<br>Golden Customers kunnen onverwacht binnenkomen en betalen extra veel voor je producten!</div>
+<p>Golden Customers geholpen: <b id="goldenServed">0</b></p>
+</section>
+<section class="panel">
+<h2>🚀 Winkel uitbreiden</h2><div class="progress"><div id="progress"></div></div><p id="progressText">Verkoop 10 producten om verder te groeien!</p>
+<div class="upgrade"><div>🏬 <b>Grotere winkel</b><br><small>Meer klanten per ronde</small></div><button id="upgrade" onclick="expand()">€150</button></div>
+<div class="upgrade"><div>📢 <b>Reclame</b><br><small>Extra klanten</small></div><button id="advert" onclick="advertise()">€75</button></div>
+<div class="upgrade"><div>👨‍💼 <b>Personeel</b><br><small>Meer klanten bedienen</small></div><button id="staff" onclick="hire()">€200</button></div>
+</section>
+<section class="panel">
 <h2>🏆 Jouw prestaties</h2>
 <p>Winkelnaam: <b>Grocery Grow Market</b></p>
-<p>Personeel: <span id="workers">0</span></p>
-<p>Klanten per ronde: <span id="customersCount">2</span></p>
+<p>Personeel: <span id="workers">0</span> · Klanten per ronde: <span id="customersCount">2</span></p>
 <p>Totale verkopen: <span id="total">0</span></p>
-<button class="yellow" onclick="save()">💾 Voortgang opslaan</button>
-</div>
-</main>
-
-<footer>🥬 Grocery Grow • Grow your business!</footer>
-
+<button class="gold" onclick="save()">💾 Voortgang opslaan</button>
+<button onclick="resetGame()" style="margin-left:6px;background:#6c7d72">↻ Opnieuw beginnen</button>
+</section>
+</main><footer>🥬 Grocery Grow 2.0 • Grow your business!</footer>
 <script>
-let money=100;
-let level=1;
-let sold=0;
-let workers=0;
-let customers=2;
-let stock={fruit:0,milk:0,bread:0};
-
-const cost={fruit:10,milk:15,bread:12};
-const names={fruit:"fruit",milk:"zuivel",bread:"brood"};
-const prices={fruit:6,milk:9,bread:8};
-
+let money=100,level=1,sold=0,workers=0,customers=2,stock={fruit:0,milk:0,bread:0};
+let seeds=2,plots=[],harvested=0,goldenServed=0,mutationsSeen=[];
+const mutationTypes=[{name:'Golden',emoji:'🟡',mult:3,chance:0.18},{name:'Diamond',emoji:'💎',mult:8,chance:0.08},{name:'Rainbow',emoji:'🌈',mult:15,chance:0.035},{name:'Cosmic',emoji:'🌌',mult:30,chance:0.01}];
+let playerX=1,playerY=3;
+const cost={fruit:10,milk:15,bread:12},names={fruit:"fruit",milk:"zuivel",bread:"brood"},prices={fruit:6,milk:9,bread:8};
+const $=id=>document.getElementById(id);
 function update(){
- document.getElementById("money").textContent="€"+money;
- document.getElementById("level").textContent=level;
- document.getElementById("sold").textContent=sold;
- document.getElementById("fruit").textContent=stock.fruit+" op voorraad";
- document.getElementById("milk").textContent=stock.milk+" op voorraad";
- document.getElementById("bread").textContent=stock.bread+" op voorraad";
- document.getElementById("workers").textContent=workers;
- document.getElementById("customersCount").textContent=customers;
- document.getElementById("total").textContent=sold;
- document.getElementById("progress").style.width=(sold%10)*10+"%";
- document.getElementById("progressText").textContent=
- sold>=10 ? "🎉 Je winkel groeit! "+(10-sold%10||10)+" verkopen tot de volgende mijlpaal." : "Verkoop nog "+(10-sold)+" producten om verder te groeien!";
- document.getElementById("upgrade").disabled=money<150;
- document.getElementById("advert").disabled=money<75;
- document.getElementById("staff").disabled=money<200;
+ $('money').textContent='€'+money;$('level').textContent=level;$('sold').textContent=sold;
+ $('fruit').textContent=stock.fruit+' op voorraad';$('milk').textContent=stock.milk+' op voorraad';$('bread').textContent=stock.bread+' op voorraad';
+ $('workers').textContent=workers;$('seeds').textContent=seeds;$('harvested').textContent=harvested;$('goldenServed').textContent=goldenServed;$('mutationsFound').textContent=mutationsSeen.length+'/4';renderGarden();$('customersCount').textContent=customers;$('total').textContent=sold;
+ $('progress').style.width=(sold%10)*10+'%';
+ $('progressText').textContent=sold>=10?'🎉 Je winkel groeit! Nog '+(10-sold%10||10)+' verkopen tot de volgende mijlpaal.':'Verkoop nog '+(10-sold)+' producten om verder te groeien!';
+ $('upgrade').disabled=money<150;$('advert').disabled=money<75;$('staff').disabled=money<200;
+ $('player').textContent='🧑 Jij: '+(['ingang','fruitafdeling','zuivelafdeling','bakkerij','kassa'][(playerX+playerY)%5]);
 }
-
-function say(text){
- document.getElementById("message").textContent=text;
-}
-
-function buy(type){
- if(money<cost[type]){
- say("❌ Niet genoeg geld! Verkoop eerst producten.");
- return;
- }
- money-=cost[type];
- stock[type]+=5;
- say("📦 Je hebt 5 stuks "+names[type]+" ingekocht!");
- update();
-}
-
+function say(t){$('message').textContent=t}
+function buy(type){if(money<cost[type]){say('❌ Niet genoeg geld! Verkoop eerst producten.');return}money-=cost[type];stock[type]+=5;say('📦 Je hebt 5 stuks '+names[type]+' ingekocht!');update()}
 function sell(){
- let available=Object.keys(stock).filter(k=>stock[k]>0);
- if(!available.length){
- say("😅 Je schappen zijn leeg! Koop eerst voorraad.");
- return;
- }
- let count=0;
- let earned=0;
-
- for(let i=0;i<customers;i++){
- let options=Object.keys(stock).filter(k=>stock[k]>0);
- if(!options.length)break;
- let type=options[Math.floor(Math.random()*options.length)];
- stock[type]--;
- count++;
- earned+=prices[type]+3;
- }
-
- money+=earned;
- sold+=count;
- say("🎉 "+count+" producten verkocht! Je verdiende €"+earned+".");
- if(sold>=10 && sold%10<count){
- level++;
- customers++;
- say("⭐ LEVEL UP! Je winkel is nu level "+level+"!");
- }
+ let count=0,earned=0,golden=Math.random()<0.16;
+ for(let i=0;i<customers;i++){let opts=Object.keys(stock).filter(k=>stock[k]>0);if(!opts.length)break;let type=opts[Math.floor(Math.random()*opts.length)];stock[type]--;count++;earned+=prices[type]+3}
+ let goldenBonus=0;if(golden && count>0){goldenBonus=Math.max(25,earned);earned+=goldenBonus;goldenServed++;}
+ if(!count){say('😅 Je schappen zijn leeg! Koop eerst voorraad.');return}
+ money+=earned;let oldLevel=level;sold+=count;
+ if(Math.floor(sold/10)>Math.floor((sold-count)/10)){level++;customers++;say('⭐ LEVEL UP! Je winkel is nu level '+level+'!')}
+ else say((goldenBonus?'👑 GOLDEN CUSTOMER! Bonus €'+goldenBonus+'! ':'🎉 ')+count+' producten verkocht! Je verdiende €'+earned+'.');
  update();
 }
-
-function expand(){
- if(money<150)return;
- money-=150;
- level++;
- customers+=2;
- say("🏬 Je supermarkt is uitgebreid! Meer klanten komen binnen.");
- update();
-}
-
-function advertise(){
- if(money<75)return;
- money-=75;
- customers+=2;
- say("📢 Reclamecampagne gestart! Meer klanten!");
- update();
-}
-
-function hire(){
- if(money<200)return;
- money-=200;
- workers++;
- customers++;
- say("👨‍💼 Nieuw personeelslid aangenomen!");
- update();
-}
-
-function save(){
- localStorage.setItem("groceryGrowSave",JSON.stringify({
- money,level,sold,workers,customers,stock
- }));
- say("💾 Je voortgang is opgeslagen!");
-}
-
-function load(){
- try{
- const data=JSON.parse(localStorage.getItem("groceryGrowSave"));
- if(data){
- money=data.money;
- level=data.level;
- sold=data.sold;
- workers=data.workers;
- customers=data.customers;
- stock=data.stock;
- }
- }catch(e){}
-}
-
-load();
-update();
+function gardenSay(t){$('gardenMessage').textContent=t}
+function renderGarden(){const box=$('gardenPlots');if(!box)return;box.innerHTML='';for(let i=0;i<4;i++){let p=plots[i];let el=document.createElement('div');el.className='plot';if(!p){el.innerHTML='<span class="crop">🟫</span><b>Leeg stukje grond</b><small>Plant hier een zaadje</small>';}else{let ready=p.growth>=3;let mut=p.mutation?mutationTypes.find(m=>m.name===p.mutation):null;el.innerHTML='<span class="crop">'+(ready?(mut?mut.emoji:'🍎'):(p.growth===0?'🌱':p.growth===1?'🌿':'🌳'))+'</span><b>'+ (ready?'Klaar om te oogsten':'Groeit...')+'</b><small>'+ (mut?mut.name+' mutation · '+mut.mult+'x waarde':('Groei '+p.growth+'/3 · '+(p.watered?'💧 Water gegeven':'Heeft water nodig')))+'</small>';}box.appendChild(el);}}
+function buySeed(){if(money<20){gardenSay('❌ Je hebt €20 nodig voor een zaadje.');return}money-=20;seeds++;gardenSay('🌰 Zaadje gekocht! Plant het in een leeg stukje grond.');update()}
+function plantSeed(){if(seeds<1){gardenSay('Je hebt geen zaadjes. Koop er eerst één!');return}if(plots.length>=4){gardenSay('Je tuin zit vol! Oogst eerst een plant.');return}seeds--;plots.push({growth:0,watered:false,mutation:null});gardenSay('🪴 Geplant! Geef je plant water om hem te laten groeien.');update()}
+function waterPlants(){let growing=plots.filter(p=>p.growth<3);if(!growing.length){gardenSay('Er zijn geen planten die water nodig hebben.');return}let advanced=0;for(let p of growing){if(!p.watered){p.watered=true;p.growth++;advanced++;if(p.growth===3){let roll=Math.random(),sum=0;for(let m of mutationTypes){sum+=m.chance;if(roll<sum){p.mutation=m.name;if(!mutationsSeen.includes(m.name))mutationsSeen.push(m.name);break}}}}}if(!advanced){gardenSay('💧 Je planten zijn al nat! Oogst de rijpe planten of plant nieuwe zaadjes.');return}gardenSay('💧 Je hebt '+advanced+' plant(en) water gegeven! Ze zijn gegroeid.');update()}
+function harvest(){let ready=plots.filter(p=>p.growth>=3);if(!ready.length){gardenSay('⏳ Nog geen rijpe planten. Geef ze water om verder te groeien!');return}let value=0;for(let p of ready){let mut=p.mutation?mutationTypes.find(m=>m.name===p.mutation):null;let worth=mut?10*mut.mult:10;value+=worth;if(mut)gardenSay('✨ '+mut.name+' mutation geoogst! Je appel is '+mut.mult+'x waard!');}plots=plots.filter(p=>p.growth<3);harvested+=ready.length;money+=value;gardenSay('🧺 '+ready.length+' appel(s) geoogst en verkocht voor €'+value+'!');update()}
+function expand(){if(money<150)return;money-=150;level++;customers+=2;say('🏬 Je supermarkt is uitgebreid! Meer klanten komen binnen.');update()}
+function advertise(){if(money<75)return;money-=75;customers+=2;say('📢 Reclamecampagne gestart! Meer klanten komen langs.');update()}
+function hire(){if(money<200)return;money-=200;workers++;customers++;say('👨‍💼 Nieuw personeelslid aangenomen!');update()}
+function move(dir){if(dir==='up')playerY=Math.max(0,playerY-1);if(dir==='down')playerY=Math.min(4,playerY+1);if(dir==='left')playerX=Math.max(0,playerX-1);if(dir==='right')playerX=Math.min(2,playerX+1);$('player').style.left=(8+playerX*27)+'%';$('player').style.bottom=(12+playerY*3)+'px';say('🚶 Je loopt door de supermarkt.');}
+function save(){localStorage.setItem('groceryGrowSave',JSON.stringify({money,level,sold,workers,customers,stock,seeds,plots,harvested,goldenServed,mutationsSeen}));say('💾 Je voortgang is opgeslagen op dit apparaat!')}
+function load(){try{let d=JSON.parse(localStorage.getItem('groceryGrowSave'));if(d){money=d.money??100;level=d.level??1;sold=d.sold??0;workers=d.workers??0;customers=d.customers??2;stock={...stock,...d.stock};seeds=d.seeds??2;plots=d.plots??[];harvested=d.harvested??0;goldenServed=d.goldenServed??0;mutationsSeen=d.mutationsSeen??[]}}catch(e){}}
+function resetGame(){if(!confirm('Weet je zeker dat je opnieuw wilt beginnen?'))return;localStorage.removeItem('groceryGrowSave');money=100;level=1;sold=0;workers=0;customers=2;stock={fruit:0,milk:0,bread:0};seeds=2;plots=[];harvested=0;goldenServed=0;mutationsSeen=[];update();say('Nieuwe winkel gestart. Veel succes!')}
+document.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowup','w'].includes(k))move('up');if(['arrowdown','s'].includes(k))move('down');if(['arrowleft','a'].includes(k))move('left');if(['arrowright','d'].includes(k))move('right')});
+load();update();
 </script>
-</body>
-</html>
+</body></html>
